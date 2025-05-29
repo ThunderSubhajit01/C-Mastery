@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { CodeXml } from 'lucide-react';
 import { APP_NAME } from '@/lib/constants';
-import { Button } from '@/components/ui/button';
 import { SidebarTrigger } from '@/components/ui/sidebar';
+import { ThemeToggleButton } from '@/components/core/ThemeToggleButton';
 
 export function AppHeader() {
   return (
@@ -14,8 +14,11 @@ export function AppHeader() {
           <span className="font-bold">{APP_NAME}</span>
         </Link>
       </div>
-      {/* Placeholder for user profile or other actions */}
-      {/* <Button variant="outline" size="sm">Sign In</Button> */}
+      <div className="flex items-center gap-2">
+        <ThemeToggleButton />
+        {/* Placeholder for user profile or other actions */}
+        {/* <Button variant="outline" size="sm">Sign In</Button> */}
+      </div>
     </header>
   );
 }
