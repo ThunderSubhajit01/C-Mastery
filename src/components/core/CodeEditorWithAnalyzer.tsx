@@ -19,7 +19,7 @@ export function CodeEditorWithAnalyzer({ initialCode = '', height = '300px' }: C
       <Card className="shadow-lg rounded-xl">
         <CardHeader>
           <CardTitle className="flex items-center text-xl">
-            <Code2 className="mr-2 h-5 w-5 text-primary" /> Your C Code
+            <Code2 className="mr-2 h-5 w-5 text-green-700" /> Your C Code
           </CardTitle>
           <CardDescription>Type your C code below and get AI-powered feedback.</CardDescription>
         </CardHeader>

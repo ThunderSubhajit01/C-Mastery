@@ -24,9 +24,9 @@ int main() {
   return (
     <div className="space-y-6">
       <Card className="shadow-xl rounded-xl">
-        <CardHeader className="bg-primary text-primary-foreground rounded-t-xl p-6">
+        <CardHeader className="bg-green-600 text-white rounded-t-xl p-6">
           <CardTitle className="text-3xl font-bold">Practice Pad</CardTitle>
-          <CardDescription className="text-lg text-primary-foreground/80">
+          <CardDescription className="text-lg text-green-100/90">
             Write, experiment, and analyze your C code. Get instant feedback from our AI assistant to improve your skills.
           </CardDescription>
         </CardHeader>
