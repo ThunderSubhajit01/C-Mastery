@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { levels } from '@/lib/data';
 import { APP_NAME } from '@/lib/constants';
@@ -22,7 +23,7 @@ export default function DashboardPage() {
                   Start Learning <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="text-primary-foreground border-primary-foreground/50 hover:bg-primary-foreground/10">
+              <Button asChild size="lg" className="bg-green-600 hover:bg-green-700 text-primary-foreground">
                 <Link href="/practice">
                   Practice Pad <PencilLine className="ml-2 h-5 w-5" />
                 </Link>
