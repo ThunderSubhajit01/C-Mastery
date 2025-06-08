@@ -15,7 +15,7 @@ import {
   SidebarGroupLabel,
   SidebarSeparator
 } from '@/components/ui/sidebar';
-import { CodeXml, LayoutDashboard, GraduationCap, PencilLine, ClipboardCheck, Settings, BookCopy, Image as ImageIcon, Sparkles } from 'lucide-react';
+import { CodeXml, LayoutDashboard, GraduationCap, PencilLine, ClipboardCheck, Settings, BookCopy, Sparkles } from 'lucide-react';
 import { APP_NAME } from '@/lib/constants';
 import { levels } from '@/lib/data';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -23,7 +23,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 const mainNavItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/practice', label: 'Practice Pad', icon: PencilLine, className: "text-green-600 dark:text-green-500 hover:text-green-700 dark:hover:text-green-400 focus:text-green-700 dark:focus:text-green-400 [&[data-active=true]]:text-green-700 dark:[&[data-active=true]]:text-green-400 [&[data-active=true]]:border-green-500" },
-  { href: '/image-generator', label: 'AI Image Gen', icon: Sparkles },
+  // { href: '/image-generator', label: 'AI Image Gen', icon: Sparkles }, // Removed
   // { href: '/examples', label: 'Code Examples', icon: BookCopy },
   // { href: '/exams', label: 'Exams', icon: ClipboardCheck },
 ];
@@ -131,7 +131,7 @@ export function AppSidebar() {
          <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton asChild tooltip={{ children: "Settings", className: "bg-accent text-accent-foreground" }}>
-                <Link href="#">
+                <Link href="/settings">
                   <Settings />
                   <span>Settings</span>
                 </Link>
