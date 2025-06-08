@@ -1,17 +1,14 @@
 
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react'; // Import React for proper JSX transformation
 import { Textarea } from '@/components/ui/textarea';
 import { AiAnalyzer } from '@/components/core/AiAnalyzer';
 import { PracticeChatbot } from '@/components/core/PracticeChatbot';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Code2 } from 'lucide-react';
-import type { Metadata } from 'next';
 
-// Metadata can't be used in client components directly, but we can define it
-// for Next.js to pick up if this page were server-rendered initially or for static export.
-// However, since this page is 'use client', this metadata might not be fully effective.
+// Metadata can't be used in client components directly.
 // export const metadata: Metadata = { 
 //   title: 'Practice Pad',
 //   description: 'Hone your C programming skills. Write code, get AI feedback, and chat with an AI tutor.',
@@ -32,7 +29,8 @@ int main() {
   return 0;
 }`;
   const [code, setCode] = useState(defaultPracticeCode);
-  const editorHeight = "calc(100vh - 400px)"; // Adjust as needed, or make dynamic
+  // Editor height can be managed by Tailwind's h-full if parent containers are set up correctly.
+  // const editorHeight = "calc(100vh - 400px)"; 
 
   return (
     <div className="space-y-6 h-full flex flex-col">
@@ -57,8 +55,7 @@ int main() {
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
                   placeholder="// Start typing your C code here..."
-                  className="font-mono text-sm bg-background h-full resize-none"
-                  // style={{ height: editorHeight }} // Using Tailwind for height now
+                  className="font-mono text-sm bg-background h-full resize-none border-input"
                   aria-label="C Code Editor"
                 />
               </CardContent>
@@ -75,7 +72,8 @@ int main() {
                   <AiAnalyzer code={code} />
                 </CardContent>
               </Card>
-              <div className="flex-grow">
+              {/* This div makes the chatbot take remaining space */}
+              <div className="flex-grow flex flex-col"> 
                 <PracticeChatbot currentCode={code} />
               </div>
             </div>

@@ -3,23 +3,24 @@
 /**
  * @fileOverview A C programming tutor chatbot.
  *
- * - practiceChatFlow - A function that handles chat interactions for the C practice pad.
- * - PracticeChatInput - The input type for the practiceChatFlow function.
- * - PracticeChatOutput - The return type for the practiceChatFlow function.
+ * - practiceChat - A function that handles chat interactions for the C practice pad.
+ * - PracticeChatInput - The input type for the practiceChat function.
+ * - PracticeChatOutput - The return type for the practiceChat function.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import type {Message, Part} from 'genkit'; // Import Message and Part types
 
 const PracticeChatInputSchema = z.object({
   userInput: z.string().describe('The user_s message to the chatbot.'),
   currentCode: z.string().optional().describe('The C code currently in the editor, if any.'),
   chatHistory: z.array(z.object({
     role: z.enum(['user', 'model']),
-    parts: z.array(z.object({
+    parts: z.array(z.object({ // Corresponds to content: Part[] in Genkit Message
       text: z.string().optional(),
     })),
-  })).optional().describe('The history of the conversation.'),
+  })).optional().describe('The history of the conversation, excluding the current userInput.'),
 });
 export type PracticeChatInput = z.infer<typeof PracticeChatInputSchema>;
 
@@ -32,46 +33,6 @@ export async function practiceChat(input: PracticeChatInput): Promise<PracticeCh
   return practiceChatFlow(input);
 }
 
-const practiceChatPrompt = ai.definePrompt({
-  name: 'practiceChatPrompt',
-  input: {schema: PracticeChatInputSchema},
-  output: {schema: PracticeChatOutputSchema},
-  prompt: `You are an expert C programming tutor integrated into a Practice Pad.
-Your goal is to help users learn C by answering their questions, explaining concepts, debugging their code, and suggesting improvements.
-
-If the user provides C code (either in their query or as 'currentCode'), your response should primarily focus on that code.
-- If they ask for corrections, provide the corrected code within a \`\`\`c ... \`\`\` block, followed by a clear explanation of the changes.
-- If they ask for explanations, break down the code's logic step-by-step.
-- If they ask for improvements, suggest ways to make the code more efficient, readable, or robust.
-
-If the user asks a general C programming question, provide a clear, concise, and accurate answer.
-Use markdown for formatting, especially for code blocks.
-Be friendly, patient, and encouraging. Your tone should be supportive.
-
-Conversation History:
-{{#if chatHistory}}
-{{#each chatHistory}}
-{{#if (eq role "user")}}User: {{parts.0.text}}{{/if}}
-{{#if (eq role "model")}}AI: {{parts.0.text}}{{/if}}
-{{/each}}
-{{/if}}
-
-Current C code context (if relevant to the user's query):
-{{#if currentCode}}
-\`\`\`c
-{{{currentCode}}}
-\`\`\`
-{{else}}
-(No C code provided in the editor for this query)
-{{/if}}
-
-User's new message: {{{userInput}}}
-
-Provide your response:
-`,
-});
-
-
 const practiceChatFlow = ai.defineFlow(
   {
     name: 'practiceChatFlow',
@@ -79,18 +40,6 @@ const practiceChatFlow = ai.defineFlow(
     outputSchema: PracticeChatOutputSchema,
   },
   async (input) => {
-    // Construct messages for the Gemini model
-    const messages = [];
-    if (input.chatHistory) {
-      input.chatHistory.forEach(entry => {
-        messages.push({
-          role: entry.role,
-          content: entry.parts.map(part => part.text || '').join('')
-        });
-      });
-    }
-    messages.push({ role: 'user', content: input.userInput });
-
     const systemInstruction = `You are an expert C programming tutor integrated into a Practice Pad.
 Your goal is to help users learn C by answering their questions, explaining concepts, debugging their code, and suggesting improvements.
 
@@ -106,29 +55,35 @@ Always respond in well-formatted markdown.
 ${input.currentCode ? `\nThe user currently has the following code in their editor (refer to it if their question seems related):\n\`\`\`c\n${input.currentCode}\n\`\`\`\n` : ''}
 `;
 
+    const genkitMessages: Message[] = [];
+    if (input.chatHistory) {
+      input.chatHistory.forEach(entry => {
+        // Map from schema's 'parts' to Genkit Message 'content'
+        const contentParts: Part[] = entry.parts
+          .filter(part => typeof part.text === 'string' && part.text.trim() !== '')
+          .map(part => ({ text: part.text! }));
+
+        if (contentParts.length > 0) {
+          genkitMessages.push({
+            role: entry.role,
+            content: contentParts,
+          });
+        }
+      });
+    }
+    // Add the current user input as the last message
+    genkitMessages.push({ role: 'user', content: [{ text: input.userInput }] });
+
     const { output } = await ai.generate({
-        prompt: messages.map(m => ({text: m.content})), // Simplified for Gemini Flash
-        model: 'googleai/gemini-1.5-flash-latest', // Ensure this model supports chat history or adapt
+        messages: genkitMessages, // Use the messages parameter for chat history
+        model: 'googleai/gemini-1.5-flash-latest',
         config: {
-            // Add any specific config for Gemini Flash like temperature if needed
+            // Example: temperature: 0.7
         },
-        systemInstruction: systemInstruction, // Using system instruction
+        systemInstruction: systemInstruction,
         output: { schema: PracticeChatOutputSchema },
     });
 
-    return output || { aiResponse: "I'm sorry, I couldn't generate a response." };
+    return output || { aiResponse: "I'm sorry, I couldn't generate a response at this moment." };
   }
 );
-
-// Old prompt-based flow (can be removed if the above works well)
-// const practiceChatFlow = ai.defineFlow(
-//   {
-//     name: 'practiceChatFlow',
-//     inputSchema: PracticeChatInputSchema,
-//     outputSchema: PracticeChatOutputSchema,
-//   },
-//   async (input) => {
-//     const {output} = await practiceChatPrompt(input);
-//     return output!;
-//   }
-// );

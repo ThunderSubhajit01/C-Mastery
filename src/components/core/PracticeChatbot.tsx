@@ -2,21 +2,19 @@
 'use client';
 
 import { useState, useTransition, useRef, useEffect } from 'react';
-import { practiceChat, type PracticeChatInput, type PracticeChatOutput } from '@/ai/flows/practice-chat-flow';
+import { practiceChat, type PracticeChatInput } from '@/ai/flows/practice-chat-flow';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Send, Bot, UserCircle, Loader2, AlertTriangle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import type { Message } from 'genkit'; // For chat history
+// For chatHistory schema: Array<{role: 'user' | 'model', parts: Array<{text?: string}>}>
 
-interface ChatMessage {
+interface DisplayMessage {
   id: string;
   sender: 'user' | 'ai';
   text: string;
-  role?: 'user' | 'model'; // For Genkit history
-  parts?: { text: string }[]; // For Genkit history
 }
 
 interface PracticeChatbotProps {
@@ -24,7 +22,7 @@ interface PracticeChatbotProps {
 }
 
 export function PracticeChatbot({ currentCode }: PracticeChatbotProps) {
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<DisplayMessage[]>([]);
   const [userInput, setUserInput] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -47,41 +45,35 @@ export function PracticeChatbot({ currentCode }: PracticeChatbotProps) {
   const handleSendMessage = async () => {
     if (!userInput.trim()) return;
 
-    const newUserMessage: ChatMessage = {
+    const newUserMessage: DisplayMessage = {
       id: Date.now().toString() + 'user',
       sender: 'user',
       text: userInput,
-      role: 'user',
-      parts: [{ text: userInput }],
     };
     setMessages((prev) => [...prev, newUserMessage]);
+    const currentInput = userInput; // Capture before clearing
     setUserInput('');
     setError(null);
 
+    // Prepare chat history for the flow (excluding the current user message)
+    const historyForFlow: PracticeChatInput['chatHistory'] = messages
+      .map(msg => ({
+        role: msg.sender === 'user' ? 'user' : 'model',
+        parts: [{ text: msg.text }],
+      }));
+
     startTransition(async () => {
       try {
-        const chatHistoryForGenkit: Message[] = messages.map(msg => ({
-          role: msg.sender === 'user' ? 'user' : 'model',
-          content: [{text: msg.text}],
-        }));
-        // Add the new user message to the history for the current call
-        chatHistoryForGenkit.push({
-            role: 'user',
-            content: [{text: newUserMessage.text}]
-        });
-
         const result = await practiceChat({
-          userInput: newUserMessage.text,
+          userInput: currentInput,
           currentCode: currentCode,
-          chatHistory: chatHistoryForGenkit,
+          chatHistory: historyForFlow,
         });
         
-        const aiResponse: ChatMessage = {
+        const aiResponse: DisplayMessage = {
           id: Date.now().toString() + 'ai',
           sender: 'ai',
           text: result.aiResponse,
-          role: 'model',
-          parts: [{text: result.aiResponse}],
         };
         setMessages((prev) => [...prev, aiResponse]);
       } catch (err) {
@@ -93,7 +85,7 @@ export function PracticeChatbot({ currentCode }: PracticeChatbotProps) {
           description: "Could not get a response from the AI. Please try again.",
           variant: "destructive",
         });
-         const aiErrorResponse: ChatMessage = {
+         const aiErrorResponse: DisplayMessage = {
           id: Date.now().toString() + 'ai_error',
           sender: 'ai',
           text: `Sorry, I encountered an error: ${errorMessage}`,
@@ -129,14 +121,19 @@ export function PracticeChatbot({ currentCode }: PracticeChatbotProps) {
                       : 'bg-muted'
                   }`}
                 >
-                  {/* Basic markdown rendering for code blocks */}
-                  {msg.text.split(/(\`\`\`c[^\`]+\`\`\`|\`[^\`]+\`)/g).map((part, index) => {
+                  {msg.text.split(/(\`\`\`c[^\`]*\`\`\`|\`[^\`]+\`)/g).map((part, index) => {
                     if (part.startsWith('```c') && part.endsWith('```')) {
-                      return <pre key={index} className="bg-background/50 dark:bg-background/80 p-2 rounded-md my-1 overflow-x-auto text-xs font-mono"><code className="text-muted-foreground dark:text-foreground/80">{part.slice(4, -3)}</code></pre>;
+                      return <pre key={index} className="bg-background/50 dark:bg-background/80 p-2 rounded-md my-1 overflow-x-auto text-xs font-mono whitespace-pre-wrap"><code className="text-muted-foreground dark:text-foreground/80">{part.slice(4, -3).trim()}</code></pre>;
                     } else if (part.startsWith('`') && part.endsWith('`')) {
-                       return <code key={index} className="bg-background/50 dark:bg-background/80 px-1 py-0.5 rounded text-xs font-mono text-muted-foreground dark:text-foreground/80">{part.slice(1,-1)}</code>
+                       return <code key={index} className="bg-background/50 dark:bg-background/80 px-1 py-0.5 rounded text-xs font-mono text-accent">{part.slice(1,-1)}</code>
                     }
-                    return part.split('\n').map((line, lineIdx) => <span key={`${index}-${lineIdx}`}>{line}{lineIdx < part.split('\n').length -1 && <br/>}</span>);
+                    // Preserve line breaks for regular text parts
+                    return part.split('\n').map((line, lineIdx, arr) => (
+                      <React.Fragment key={`${index}-${lineIdx}`}>
+                        {line}
+                        {lineIdx < arr.length - 1 && <br />}
+                      </React.Fragment>
+                    ));
                   })}
                 </div>
                 {msg.sender === 'user' && <UserCircle className="h-6 w-6 shrink-0 text-muted-foreground" />}
@@ -148,7 +145,7 @@ export function PracticeChatbot({ currentCode }: PracticeChatbotProps) {
                 <span className="text-sm italic">AI is typing...</span>
               </div>
             )}
-            {error && (
+            {error && !isPending && ( // Only show error if not pending a new response
                <div className="flex items-center gap-2 text-destructive p-2 border border-destructive/50 rounded-md">
                 <AlertTriangle className="h-5 w-5 shrink-0" />
                 <span className="text-sm">{error}</span>
