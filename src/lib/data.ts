@@ -204,6 +204,61 @@ int main() {
   return 0;
 }`,
       },
+      {
+        id: 'lesson-2-5',
+        title: 'Bitwise Operators',
+        content: 'Bitwise operators perform operations on individual bits of integer types. These include AND (&), OR (|), XOR (^), NOT (~), Left Shift (<<), and Right Shift (>>). They are often used in low-level programming.',
+        estimatedTime: '25 mins',
+        objectives: ['Understand the concept of bitwise operations.', 'Learn about &, |, ^, ~, <<, >> operators.', 'See examples of their usage.'],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  unsigned char a = 5;  // 00000101
+  unsigned char b = 9;  // 00001001
+
+  printf("a = %d, b = %d\\n", a, b);
+  printf("a & b = %d\\n", a & b);  // 00000001 (1)
+  printf("a | b = %d\\n", a | b);  // 00001101 (13)
+  printf("a ^ b = %d\\n", a ^ b);  // 00001100 (12)
+  printf("~a = %d\\n", ~a);     // 11111010 (Depends on char size, typically 250 if char is 8-bit unsigned and result is interpreted as unsigned)
+  printf("a << 1 = %d\\n", a << 1); // 00001010 (10)
+  printf("b >> 1 = %d\\n", b >> 1); // 00000100 (4)
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-2-6',
+        title: 'Operator Precedence and Associativity',
+        content: 'Operator precedence determines the order in which operators are evaluated in an expression. Associativity defines the order for operators of the same precedence (left-to-right or right-to-left). Parentheses `()` can be used to override default precedence.',
+        estimatedTime: '20 mins',
+        objectives: ['Understand why operator precedence is important.', 'Learn the general order of common operators.', 'Understand left-to-right and right-to-left associativity.', 'Use parentheses to clarify or change evaluation order.'],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  int a = 5, b = 10, c = 2;
+  int result1 = a + b * c; // Multiplication has higher precedence than addition
+                         // result1 = 5 + (10 * 2) = 5 + 20 = 25
+  printf("a + b * c = %d\\n", result1);
+
+  int result2 = (a + b) * c; // Parentheses override precedence
+                         // result2 = (5 + 10) * 2 = 15 * 2 = 30
+  printf("(a + b) * c = %d\\n", result2);
+
+  int x = 10, y = 4, z = 2;
+  int result3 = x / y * z; // Division and Multiplication have same precedence,
+                         // evaluated left-to-right (associativity)
+                         // result3 = (10 / 4) * 2 = 2 * 2 = 4 (integer division)
+  printf("x / y * z = %d\\n", result3);
+  
+  // Assignment operators associate right-to-left
+  int p, q, r;
+  p = q = r = 100; // Equivalent to p = (q = (r = 100))
+  printf("p = %d, q = %d, r = %d\\n", p, q, r);
+
+  return 0;
+}`,
+      },
     ],
   },
   {
@@ -262,12 +317,149 @@ int main() {
   printf("Do-While loop:\\n");
   int k = 1;
   do {
-    printf("%d ", k);
+    printf("%d ", k); // Body executes at least once
     ++k;
-  } while (k <=3 && k > 5 ); // Condition is false, but body executes once
+  } while (k <= 3 && k > 5); // Example: Condition (k <= 3) is true, but (k > 5) is false. Combined, it might be complex to demo simply here. Let's simplify.
+                            // A better simple example for do-while:
+  /*
+  int k_simple = 6;
+  do {
+    printf("k_simple = %d\\n", k_simple); // Executes once even if k_simple is not <= 5
+  } while (k_simple <= 5);
+  */
   printf("\\n");
 
   return 0;
+}`,
+      },
+      {
+        id: 'lesson-3-3',
+        title: 'The Switch Statement',
+        content: 'The switch statement allows a variable to be tested for equality against a list of values (cases). It provides a multi-way branch. Each case is followed by the value to be compared to and a colon. The `break` statement is crucial to exit the switch block after a case is matched; otherwise, execution "falls through" to subsequent cases. The `default` case is optional and executes if no other case matches.',
+        estimatedTime: '20 mins',
+        objectives: ['Understand the syntax and purpose of the switch statement.', 'Learn how to use `case`, `break`, and `default` keywords.', 'Recognize situations where switch is preferable to multiple if-else if statements.'],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  char grade = 'B';
+
+  switch (grade) {
+    case 'A':
+      printf("Excellent!\\n");
+      break;
+    case 'B':
+      printf("Well done\\n");
+      break; // Without this, it would also print "You passed"
+    case 'C':
+      printf("You passed\\n");
+      break;
+    case 'F':
+      printf("Better try again\\n");
+      break;
+    default:
+      printf("Invalid grade\\n");
+  }
+  printf("Your grade is %c\\n", grade);
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-3-4',
+        title: 'Break and Continue Statements',
+        content: 'The `break` statement, when encountered inside a loop (for, while, do-while) or switch statement, immediately terminates the loop/switch and transfers execution to the statement immediately following the loop/switch. The `continue` statement, when used in loops, skips the remaining statements in the current iteration and proceeds to the next iteration of the loop.',
+        estimatedTime: '15 mins',
+        objectives: ['Understand how `break` terminates a loop or switch statement.', 'Understand how `continue` skips the current iteration of a loop.', 'Differentiate the usage of `break` and `continue`.'],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  printf("Using break:\\n");
+  for (int i = 1; i <= 10; i++) {
+    if (i == 5) {
+      break; // Exit loop when i is 5
+    }
+    printf("%d ", i); // Prints 1 2 3 4
+  }
+  printf("\\nLoop finished after break.\\n\\n");
+
+  printf("Using continue:\\n");
+  for (int j = 1; j <= 5; j++) {
+    if (j == 3) {
+      continue; // Skip iteration when j is 3
+    }
+    printf("%d ", j); // Prints 1 2 4 5
+  }
+  printf("\\nLoop finished after continue.\\n");
+
+  return 0;
+}`,
+      },
+    ],
+  },
+  {
+    id: 'level-4',
+    slug: 'functions-in-c',
+    title: 'Functions in C',
+    description: 'Learn to write modular code using functions, understand scope, and pass arguments.',
+    icon: Puzzle,
+    lessons: [
+      {
+        id: 'lesson-4-1',
+        title: 'Introduction to Functions',
+        content: 'A function is a block of code that performs a specific task. Functions help in breaking down large programs into smaller, manageable, and reusable pieces. Key aspects include: \n1. Function Declaration (Prototype): Tells the compiler about the function\'s name, return type, and parameters. \n2. Function Definition: Provides the actual body of the function. \n3. Function Call: Executes the function. \nA function can return a value or return nothing (using `void` as return type).',
+        estimatedTime: '25 mins',
+        objectives: ['Understand the purpose and benefits of using functions.', 'Learn the syntax for function declaration, definition, and calling.', 'Understand `void` return type.'],
+        exampleCode: `#include <stdio.h>
+
+// Function declaration (prototype)
+void greetUser(); // Declares a function that takes no arguments and returns nothing
+
+int main() {
+  printf("Inside main function.\\n");
+  greetUser(); // Function call
+  printf("Back in main function.\\n");
+  return 0;
+}
+
+// Function definition
+void greetUser() {
+  printf("Hello, C-Mastery Learner! Welcome to functions.\\n");
+}`,
+      },
+      {
+        id: 'lesson-4-2',
+        title: 'Function Parameters and Return Values',
+        content: 'Functions can accept data through parameters (arguments) and can return a single value to the caller. When arguments are passed to a function, it\'s typically "pass-by-value", meaning a copy of the argument\'s value is passed to the function, so modifications to the parameter inside the function do not affect the original argument in the caller. The `return` statement is used to send a value back from the function.',
+        estimatedTime: '30 mins',
+        objectives: ['Learn how to define functions with parameters.', 'Understand how to pass arguments during a function call.', 'Learn how to return a value from a function using the `return` statement.', 'Understand the concept of pass-by-value.'],
+        exampleCode: `#include <stdio.h>
+
+// Function declaration with parameters and return type
+int addNumbers(int num1, int num2);
+void printMessage(char message[]); // Example with array (string) parameter
+
+int main() {
+  int a = 10, b = 20;
+  int sum;
+
+  sum = addNumbers(a, b); // Call function and pass arguments
+  printf("The sum of %d and %d is: %d\\n", a, b, sum);
+  
+  char myMsg[] = "Functions are fun!";
+  printMessage(myMsg); // Passing a string (char array)
+
+  return 0;
+}
+
+// Function definition for addNumbers
+int addNumbers(int num1, int num2) {
+  int result = num1 + num2;
+  return result; // Return the sum
+}
+
+// Function definition for printMessage
+void printMessage(char message[]) {
+  printf("Message from function: %s\\n", message);
 }`,
       },
     ],
@@ -318,6 +510,30 @@ export const exams: Exam[] = [
         correctOptionId: 'opt3',
         explanation: '<stdio.h> stands for Standard Input/Output header file.',
       },
+       {
+        id: 'q1-4',
+        questionText: 'What is the purpose of the `return 0;` statement at the end of the `main()` function?',
+        options: [
+          { id: 'opt1', text: 'To indicate the program has an error.' },
+          { id: 'opt2', text: 'To return the value 0 to the operating system, indicating successful execution.' },
+          { id: 'opt3', text: 'To stop the compiler from processing further.' },
+          { id: 'opt4', text: 'To print the number 0 to the console.' },
+        ],
+        correctOptionId: 'opt2',
+        explanation: '`return 0;` in `main()` signals to the operating system that the program terminated successfully.',
+      },
+      {
+        id: 'q1-5',
+        questionText: 'Which symbol is used for single-line comments in C?',
+        options: [
+          { id: 'opt1', text: '#' },
+          { id: 'opt2', text: '/* */' },
+          { id: 'opt3', text: '//' },
+          { id: 'opt4', text: '<!-- -->' },
+        ],
+        correctOptionId: 'opt3',
+        explanation: '// is used for single-line comments. /* */ is used for multi-line comments.',
+      },
     ],
   },
   {
@@ -351,6 +567,75 @@ export const exams: Exam[] = [
         correctOptionId: 'opt3',
         explanation: '&& is the logical AND operator. & is the bitwise AND operator.',
       },
+      {
+        id: 'q2-3',
+        questionText: 'If `int x = 5; int y = x++;` what are the values of x and y after these statements?',
+        options: [
+          { id: 'opt1', text: 'x is 6, y is 6' },
+          { id: 'opt2', text: 'x is 5, y is 5' },
+          { id: 'opt3', text: 'x is 6, y is 5' },
+          { id: 'opt4', text: 'x is 5, y is 6' },
+        ],
+        correctOptionId: 'opt3',
+        explanation: 'In postfix increment (x++), the original value of x is assigned to y first, then x is incremented.',
+      },
+      {
+        id: 'q2-4',
+        questionText: 'What is the equivalent of `a = a * 5;` using a shorthand assignment operator?',
+        options: [
+          { id: 'opt1', text: 'a *= 5;' },
+          { id: 'opt2', text: 'a =* 5;' },
+          { id: 'opt3', text: 'a **= 5;' },
+          { id: 'opt4', text: 'a = 5*;' },
+        ],
+        correctOptionId: 'opt1',
+        explanation: '`a *= 5;` is the shorthand for `a = a * 5;`.',
+      },
+    ],
+  },
+  {
+    id: 'exam-level-3',
+    levelId: 'level-3',
+    title: 'Exam: Control Flow',
+    durationMinutes: 25,
+    passPercentage: 70,
+    questions: [
+      {
+        id: 'q3-1',
+        questionText: 'Which keyword is used to define the default case in a switch statement?',
+        options: [
+          { id: 'opt1', text: 'otherwise' },
+          { id: 'opt2', text: 'default' },
+          { id: 'opt3', text: 'else' },
+          { id: 'opt4', text: 'fallback' },
+        ],
+        correctOptionId: 'opt2',
+        explanation: 'The `default` keyword is used to specify the block of code to be executed if no case matches in a switch statement.',
+      },
+      {
+        id: 'q3-2',
+        questionText: 'What does the `continue` statement do within a loop?',
+        options: [
+          { id: 'opt1', text: 'Exits the loop immediately.' },
+          { id: 'opt2', text: 'Skips the rest of the current iteration and proceeds to the next iteration.' },
+          { id: 'opt3', text: 'Pauses the loop execution.' },
+          { id: 'opt4', text: 'Restarts the loop from the beginning.' },
+        ],
+        correctOptionId: 'opt2',
+        explanation: 'The `continue` statement skips the remaining code in the current loop iteration and begins the next iteration.',
+      },
+      {
+        id: 'q3-3',
+        questionText: 'In a `for` loop `for(int i=0; i<5; i++)`, how many times will the loop body execute?',
+        options: [
+          { id: 'opt1', text: '4 times' },
+          { id: 'opt2', text: '5 times' },
+          { id: 'opt3', text: '6 times' },
+          { id: 'opt4', text: '0 times' },
+        ],
+        correctOptionId: 'opt2',
+        explanation: 'The loop runs for i = 0, 1, 2, 3, 4. When i becomes 5, the condition i < 5 is false, and the loop terminates. So, it executes 5 times.',
+      }
     ],
   },
 ];
@@ -433,6 +718,31 @@ int main() {
   return 0;
 }`,
   },
+  {
+    id: 'ex-4',
+    levelId: 'level-4',
+    title: 'Area of a Rectangle Function',
+    description: 'Demonstrates a function that takes parameters and returns a value.',
+    code: `#include <stdio.h>
+
+// Function to calculate area of a rectangle
+int calculateRectangleArea(int length, int width) {
+  return length * width;
+}
+
+int main() {
+  int l = 10;
+  int w = 5;
+  int area = calculateRectangleArea(l, w);
+  printf("Length: %d, Width: %d\\n", l, w);
+  printf("Area of the rectangle: %d\\n", area);
+
+  int area2 = calculateRectangleArea(7, 3);
+  printf("Area of another rectangle (7x3): %d\\n", area2);
+  
+  return 0;
+}`,
+  },
 ];
 
 export const getLevelById = (id: string) => levels.find(level => level.id === id);
@@ -449,5 +759,7 @@ export const defaultUserProgress: UserProgress = {
   completedExams: [],
   currentLevel: 'level-1',
 };
+
+    
 
     
