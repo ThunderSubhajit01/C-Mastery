@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useTransition, useRef, useEffect } from 'react';
+import React, { useState, useTransition, useRef, useEffect } from 'react';
 import { practiceChat, type PracticeChatInput } from '@/ai/flows/practice-chat-flow';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from '@/components/ui/card';
@@ -101,7 +101,7 @@ export function PracticeChatbot({ currentCode }: PracticeChatbotProps) {
         <CardTitle className="flex items-center text-xl">
           <Bot className="mr-2 h-5 w-5 text-primary" /> AI Tutor Chat
         </CardTitle>
-        <CardDescription>Ask questions about C or your current code.</CardDescription>
+        <CardDescription>Ask questions about C, get your code explained, or ask for corrections.</CardDescription>
       </CardHeader>
       <CardContent className="flex-grow overflow-hidden p-0">
         <ScrollArea className="h-full p-4" ref={scrollAreaRef}>
