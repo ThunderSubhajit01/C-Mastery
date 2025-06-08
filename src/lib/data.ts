@@ -1,4 +1,5 @@
-import type { Level, Exam, CodeExample } from '@/lib/types';
+
+import type { Level, Exam, CodeExample, UserProgress } from '@/lib/types';
 import { Variable, Sigma, Workflow, Puzzle, BadgeCheck, BookOpen } from 'lucide-react';
 
 export const levels: Level[] = [
@@ -51,6 +52,51 @@ int main() {
   return 0;
 }`,
       },
+      {
+        id: 'lesson-1-4',
+        title: 'Program Structure & Comments',
+        content: 'Every C program has a specific structure. The `main()` function is where execution begins. Comments are used to explain code and are ignored by the compiler. Single-line comments start with `//` and multi-line comments are enclosed in `/* */`.',
+        estimatedTime: '10 mins',
+        objectives: ['Understand the `main()` function.', 'Learn how to write single-line and multi-line comments.'],
+        exampleCode: `#include <stdio.h> // Preprocessor directive
+
+/*
+ * This is a multi-line comment.
+ * It can span several lines.
+ */
+int main() { // This is the main function, program execution starts here
+  // This is a single-line comment
+  printf("Understanding program structure!\\n"); // Statement
+  return 0; // Return statement
+}`,
+      },
+      {
+        id: 'lesson-1-5',
+        title: 'Getting User Input with scanf',
+        content: 'The `scanf()` function is used to read formatted input from the standard input (usually the keyboard). You need to provide a format specifier (like `%d` for int, `%f` for float, `%c` for char) and the memory address of the variable where the input should be stored (using the `&` operator).',
+        estimatedTime: '15 mins',
+        objectives: ['Learn to use `scanf()` to get input from the user.', 'Understand the use of format specifiers with `scanf()`.', 'Understand the use of the address-of operator `&` with `scanf()`.' ],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  int age;
+  float height;
+  char middleInitial;
+
+  printf("Enter your age (integer): ");
+  scanf("%d", &age); // Read an integer
+
+  printf("Enter your height in meters (float): ");
+  scanf("%f", &height); // Read a float
+
+  printf("Enter your middle initial: ");
+  scanf(" %c", &middleInitial); // Note the space before %c to consume whitespace
+
+  printf("Age: %d, Height: %.2f m, Middle Initial: %c\\n", age, height, middleInitial);
+
+  return 0;
+}`,
+      },
     ],
   },
   {
@@ -97,6 +143,64 @@ int main() {
   printf("x == 5 AND y > 5 is %s\\n", condition2 ? "true" : "false");
   printf("x > 10 OR y < 20 is %s\\n", condition3 ? "true" : "false");
   printf("NOT (x==y) is %s\\n", !(x==y) ? "true" : "false");
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-2-3',
+        title: 'Increment and Decrement Operators',
+        content: 'C provides shorthand operators `++` (increment) and `--` (decrement) to increase or decrease a variable\'s value by 1. They can be used as prefix (`++var`) or postfix (`var++`). Prefix first changes the value, then uses it. Postfix first uses the value, then changes it.',
+        estimatedTime: '15 mins',
+        objectives: ['Understand `++` and `--` operators.', 'Differentiate between prefix and postfix usage.'],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  int a = 5;
+  int b = 5;
+  int c, d;
+
+  // Postfix increment: c gets a's original value (5), then a becomes 6
+  c = a++;
+  printf("Postfix: a = %d, c = %d\\n", a, c); // a = 6, c = 5
+
+  // Prefix increment: b becomes 6, then d gets b's new value (6)
+  d = ++b;
+  printf("Prefix:  b = %d, d = %d\\n", b, d); // b = 6, d = 6
+
+  int x = 10;
+  x--; // x becomes 9
+  printf("x after decrement: %d\\n", x);
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-2-4',
+        title: 'Assignment Operators',
+        content: 'Assignment operators are used to assign values to variables. The basic assignment operator is `=`. C also offers shorthand assignment operators like `+=`, `-=`, `*=`, `/=`, `%=` which combine an arithmetic operation with assignment (e.g., `x += 5` is equivalent to `x = x + 5`).',
+        estimatedTime: '15 mins',
+        objectives: ['Understand basic assignment `=`.', 'Learn shorthand assignment operators (`+=`, `-=`, `*=`, `/=`, `%=`).'],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  int x = 10;
+  printf("Initial x = %d\\n", x);
+
+  x += 5; // x = x + 5
+  printf("x += 5  => x = %d\\n", x);
+
+  x -= 3; // x = x - 3
+  printf("x -= 3  => x = %d\\n", x);
+
+  x *= 2; // x = x * 2
+  printf("x *= 2  => x = %d\\n", x);
+
+  x /= 4; // x = x / 4
+  printf("x /= 4  => x = %d\\n", x);
+  
+  x %= 3; // x = x % 3
+  printf("x %%= 3  => x = %d\\n", x);
+
   return 0;
 }`,
       },
@@ -345,3 +449,5 @@ export const defaultUserProgress: UserProgress = {
   completedExams: [],
   currentLevel: 'level-1',
 };
+
+    
