@@ -1,6 +1,6 @@
 
 import type { Level, Exam, CodeExample, UserProgress } from '@/lib/types';
-import { Variable, Sigma, Workflow, Puzzle, BadgeCheck, BookOpen } from 'lucide-react';
+import { Variable, Sigma, Workflow, Puzzle, BadgeCheck, BookOpen, Brain, Binary, Repeat, ArrowRightLeft } from 'lucide-react';
 
 export const levels: Level[] = [
   {
@@ -220,7 +220,7 @@ int main() {
   printf("a & b = %d\\n", a & b);  // 00000001 (1)
   printf("a | b = %d\\n", a | b);  // 00001101 (13)
   printf("a ^ b = %d\\n", a ^ b);  // 00001100 (12)
-  printf("~a = %d\\n", ~a);     // 11111010 (Depends on char size, typically 250 if char is 8-bit unsigned and result is interpreted as unsigned)
+  printf("~a = %u\\n", (unsigned char)~a); // To print correctly for u_char
   printf("a << 1 = %d\\n", a << 1); // 00001010 (10)
   printf("b >> 1 = %d\\n", b >> 1); // 00000100 (4)
 
@@ -252,9 +252,9 @@ int main() {
   printf("x / y * z = %d\\n", result3);
   
   // Assignment operators associate right-to-left
-  int p, q, r;
-  p = q = r = 100; // Equivalent to p = (q = (r = 100))
-  printf("p = %d, q = %d, r = %d\\n", p, q, r);
+  int p, q, r_val; // Renamed r to r_val to avoid conflict if used elsewhere
+  p = q = r_val = 100; // Equivalent to p = (q = (r_val = 100))
+  printf("p = %d, q = %d, r_val = %d\\n", p, q, r_val);
 
   return 0;
 }`,
@@ -317,16 +317,9 @@ int main() {
   printf("Do-While loop:\\n");
   int k = 1;
   do {
-    printf("%d ", k); // Body executes at least once
+    printf("%d ", k); 
     ++k;
-  } while (k <= 3 && k > 5); // Example: Condition (k <= 3) is true, but (k > 5) is false. Combined, it might be complex to demo simply here. Let's simplify.
-                            // A better simple example for do-while:
-  /*
-  int k_simple = 6;
-  do {
-    printf("k_simple = %d\\n", k_simple); // Executes once even if k_simple is not <= 5
-  } while (k_simple <= 5);
-  */
+  } while (k <= 3);
   printf("\\n");
 
   return 0;
@@ -349,7 +342,7 @@ int main() {
       break;
     case 'B':
       printf("Well done\\n");
-      break; // Without this, it would also print "You passed"
+      break;
     case 'C':
       printf("You passed\\n");
       break;
@@ -400,7 +393,7 @@ int main() {
     id: 'level-4',
     slug: 'functions-in-c',
     title: 'Functions in C',
-    description: 'Learn to write modular code using functions, understand scope, and pass arguments.',
+    description: 'Learn to write modular code using functions, understand scope, pass arguments, and explore recursion.',
     icon: Puzzle,
     lessons: [
       {
@@ -460,6 +453,129 @@ int addNumbers(int num1, int num2) {
 // Function definition for printMessage
 void printMessage(char message[]) {
   printf("Message from function: %s\\n", message);
+}`,
+      },
+      {
+        id: 'lesson-4-3',
+        title: 'Scope and Lifetime of Variables',
+        content: 'The scope of a variable determines where in the program it can be accessed. \n- **Local variables** are declared inside a function or block and can only be used within that function/block. They are created when the function/block is entered and destroyed when exited (automatic storage duration). \n- **Global variables** are declared outside all functions and can be accessed from any function in the program. Their lifetime is the entire duration of the program. \n- **Static local variables** are declared with the `static` keyword inside a function. They retain their value between function calls, and are initialized only once. Their scope is local to the function.',
+        estimatedTime: '25 mins',
+        objectives: [
+          'Understand the difference between local and global variable scope.',
+          'Learn about the `static` keyword for variables within functions.',
+          'Recognize the implications of variable lifetime (automatic vs. static storage duration).',
+          'Understand potential issues with overuse of global variables (e.g., reduced readability, naming conflicts).'
+        ],
+        exampleCode: `#include <stdio.h>
+
+int globalVar = 100; // Global variable
+
+void demoFunction() {
+  int localVar = 10; // Local variable, reinitialized each call
+  static int staticVar = 0; // Static local variable, initialized once
+
+  localVar++;
+  staticVar++;
+  globalVar++;
+
+  printf("Inside demoFunction: localVar = %d, staticVar = %d, globalVar = %d\\n", localVar, staticVar, globalVar);
+}
+
+int main() {
+  printf("Initial globalVar = %d\\n", globalVar);
+
+  demoFunction(); // localVar = 11, staticVar = 1, globalVar = 101
+  demoFunction(); // localVar = 11 (reinitialized), staticVar = 2, globalVar = 102
+  demoFunction(); // localVar = 11 (reinitialized), staticVar = 3, globalVar = 103
+  
+  printf("Final globalVar = %d\\n", globalVar);
+  // printf("%d", localVar); // Error: localVar is not accessible here (out of scope)
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-4-4',
+        title: 'Recursion',
+        content: 'Recursion is a programming technique where a function calls itself to solve a smaller instance of the same problem. A recursive function must have: \n1. **Base Case(s):** A condition that stops the recursion (e.g., factorial of 0 is 1). Without a base case, the function would call itself indefinitely, leading to a stack overflow error. \n2. **Recursive Step:** The part of the function where it calls itself with modified arguments, moving closer to the base case. \nRecursion can lead to elegant solutions for problems that have a repetitive structure, but it can sometimes be less efficient than iterative solutions due to function call overhead.',
+        estimatedTime: '30 mins',
+        objectives: [
+          'Understand the concept of recursion.',
+          'Identify base cases and recursive steps in a recursive function.',
+          'Write a simple recursive function (e.g., factorial).',
+          'Be aware of potential issues like stack overflow and performance considerations.'
+        ],
+        exampleCode: `#include <stdio.h>
+
+// Recursive function to calculate factorial
+unsigned long long factorial(int n) {
+  // Base case: factorial of 0 or 1 is 1
+  if (n == 0 || n == 1) {
+    return 1;
+  } 
+  // Recursive step: n * factorial of (n-1)
+  else {
+    return n * factorial(n - 1);
+  }
+}
+
+int main() {
+  int num = 5;
+  printf("Factorial of %d is %llu\\n", num, factorial(num)); // Output: 120
+
+  num = 0;
+  printf("Factorial of %d is %llu\\n", num, factorial(num)); // Output: 1
+  
+  // Example with a larger number, be mindful of stack overflow for very large n
+  // num = 20; 
+  // printf("Factorial of %d is %llu\\n", num, factorial(num)); 
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-4-5',
+        title: 'Passing Arrays to Functions',
+        content: 'When an array is passed to a function in C, what is actually passed is the memory address of its first element (it "decays" to a pointer). This means the function operates on the original array, not a copy. Therefore, modifications made to the array elements inside the function will affect the original array in the calling code. \nSince the function only receives the address of the first element, it doesn\'t automatically know the size of the array. It\'s common practice to pass the array\'s size as a separate argument to the function.',
+        estimatedTime: '20 mins',
+        objectives: [
+          'Learn how to declare function parameters for arrays.',
+          'Understand that array names decay to pointers when passed to functions.',
+          'Practice passing array sizes as a separate argument to functions.',
+          'Observe how changes to array elements within a function affect the original array.'
+        ],
+        exampleCode: `#include <stdio.h>
+
+// Function to print array elements
+// arr[] is equivalent to *arr (pointer notation)
+void printArray(int arr[], int size) {
+  printf("Array elements: ");
+  for (int i = 0; i < size; i++) {
+    printf("%d ", arr[i]);
+  }
+  printf("\\n");
+}
+
+// Function to modify array elements (e.g., double each element)
+void doubleArrayElements(int arr[], int size) {
+  for (int i = 0; i < size; i++) {
+    arr[i] = arr[i] * 2; // Modifies the original array
+  }
+}
+
+int main() {
+  int numbers[] = {1, 2, 3, 4, 5};
+  int size = sizeof(numbers) / sizeof(numbers[0]);
+
+  printf("Original array:\\n");
+  printArray(numbers, size);
+
+  doubleArrayElements(numbers, size);
+
+  printf("Array after modification by function:\\n");
+  printArray(numbers, size); // Shows modified elements
+
+  return 0;
 }`,
       },
     ],
@@ -591,6 +707,18 @@ export const exams: Exam[] = [
         correctOptionId: 'opt1',
         explanation: '`a *= 5;` is the shorthand for `a = a * 5;`.',
       },
+       {
+        id: 'q2-5',
+        questionText: 'What does `(5 << 1)` evaluate to in C?',
+        options: [
+          { id: 'opt1', text: '5' },
+          { id: 'opt2', text: '10' },
+          { id: 'opt3', text: '2.5' },
+          { id: 'opt4', text: '2' },
+        ],
+        correctOptionId: 'opt2',
+        explanation: 'The left shift operator `<<` shifts the bits of 5 (binary 0101) one position to the left, resulting in 1010 (binary), which is 10 in decimal.',
+      },
     ],
   },
   {
@@ -635,6 +763,18 @@ export const exams: Exam[] = [
         ],
         correctOptionId: 'opt2',
         explanation: 'The loop runs for i = 0, 1, 2, 3, 4. When i becomes 5, the condition i < 5 is false, and the loop terminates. So, it executes 5 times.',
+      },
+       {
+        id: 'q3-4',
+        questionText: 'Which loop is guaranteed to execute its body at least once?',
+        options: [
+          { id: 'opt1', text: 'for loop' },
+          { id: 'opt2', text: 'while loop' },
+          { id: 'opt3', text: 'do-while loop' },
+          { id: 'opt4', text: 'All loops execute at least once' },
+        ],
+        correctOptionId: 'opt3',
+        explanation: 'A do-while loop checks its condition after executing the loop body, so the body always runs at least once.',
       }
     ],
   },
@@ -743,6 +883,27 @@ int main() {
   return 0;
 }`,
   },
+  {
+    id: 'ex-5',
+    levelId: 'level-4',
+    title: 'Recursive Factorial Function',
+    description: 'Calculates factorial using a recursive function.',
+    code: `#include <stdio.h>
+
+unsigned long long factorial(int n) {
+  if (n == 0 || n == 1) { // Base case
+    return 1;
+  } else { // Recursive step
+    return n * factorial(n - 1);
+  }
+}
+
+int main() {
+  int num = 5;
+  printf("Factorial of %d = %llu\\n", num, factorial(num));
+  return 0;
+}`,
+  },
 ];
 
 export const getLevelById = (id: string) => levels.find(level => level.id === id);
@@ -759,7 +920,3 @@ export const defaultUserProgress: UserProgress = {
   completedExams: [],
   currentLevel: 'level-1',
 };
-
-    
-
-    
