@@ -1,4 +1,12 @@
+
 'use client';
+
+// This component is no longer used directly by PracticePage.
+// Its functionality has been integrated into PracticePage.tsx
+// to allow PracticePage to manage the 'code' state and share it
+// with the new PracticeChatbot component.
+// This file can be kept for reference or if it's used elsewhere,
+// or it can be deleted if PracticePage is the only consumer.
 
 import { useState } from 'react';
 import { Textarea } from '@/components/ui/textarea';
@@ -47,3 +55,4 @@ export function CodeEditorWithAnalyzer({ initialCode = '', height = '300px' }: C
     </div>
   );
 }
+
