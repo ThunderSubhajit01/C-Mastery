@@ -1,6 +1,6 @@
 
 import type { Level, Exam, CodeExample, UserProgress } from '@/lib/types';
-import { Variable, Sigma, Workflow, Puzzle, BadgeCheck, BookOpen, Brain, Binary, Repeat, ArrowRightLeft, Library, Pointer, SquareBrackets, Combine, TextQuote, MemoryStick, SearchCode, UnfoldVertical } from 'lucide-react';
+import { Variable, Sigma, Workflow, Puzzle, BadgeCheck, BookOpen, Brain, Binary, Repeat, ArrowRightLeft, Library, Pointer, SquareBrackets, Combine, TextQuote, MemoryStick, SearchCode, UnfoldVertical, Merge, IterationCcw } from 'lucide-react';
 
 export const levels: Level[] = [
   {
@@ -387,6 +387,98 @@ int main() {
   return 0;
 }`,
       },
+      {
+        id: 'lesson-3-5',
+        title: 'Nested Loops',
+        content: `Loops can be placed inside other loops. This is called nesting. Nested loops are useful for working with multi-dimensional data structures like 2D arrays (matrices) or for generating patterns.
+The outer loop controls the number of times the inner loop executes entirely. For each iteration of the outer loop, the inner loop completes all its iterations.`,
+        estimatedTime: '20 mins',
+        objectives: [
+          'Understand the concept of nested loops.',
+          'Write programs using nested `for` loops to iterate through 2D structures.',
+          'Visualize the execution flow of nested loops.',
+          'Create simple patterns using nested loops.'
+        ],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  int i, j;
+  int rows = 3;
+  int columns = 4;
+
+  printf("Printing a 3x4 rectangle of asterisks:\\n");
+  // Outer loop for rows
+  for (i = 0; i < rows; i++) {
+    // Inner loop for columns
+    for (j = 0; j < columns; j++) {
+      printf("* ");
+    }
+    printf("\\n"); // Newline after each row is printed
+  }
+
+  printf("\\nPrinting a simple multiplication table (up to 3x3):\\n");
+  for (i = 1; i <= 3; i++) {      // Outer loop for the first number
+    for (j = 1; j <= 3; j++) {  // Inner loop for the second number
+      printf("%d x %d = %d\\t", i, j, i * j);
+    }
+    printf("\\n"); // Newline after each row of the table
+  }
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-3-6',
+        title: 'The `goto` Statement',
+        content: `The \`goto\` statement provides an unconditional jump from the \`goto\` to a labeled statement within the same function.
+**Syntax**:
+\`goto label_name;\`
+...
+\`label_name: statement;\`
+
+While \`goto\` is part of the C language, its use is **heavily discouraged** in modern programming practices. Overuse of \`goto\` can lead to "spaghetti code," which is code that is difficult to read, understand, and maintain because its control flow is convoluted and jumps around unpredictably.
+Structured programming constructs like \`if-else\`, \`switch\`, \`for\`, \`while\`, and functions generally provide clearer and more maintainable ways to control program flow.
+There are very rare situations where \`goto\` might be considered (e.g., breaking out of multiple nested loops in C, though even then, refactoring into functions or using flags is often preferred). For learning purposes, it's important to know it exists but to prioritize structured alternatives.`,
+        estimatedTime: '15 mins',
+        objectives: [
+          'Understand the syntax and basic behavior of the `goto` statement.',
+          'Recognize the potential problems associated with `goto` (e.g., unmaintainable code).',
+          'Understand why `goto` is generally avoided in favor of structured control flow statements.'
+        ],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  int num = 5;
+
+  if (num % 2 == 0) {
+    goto even_label;
+  } else {
+    goto odd_label;
+  }
+
+even_label:
+  printf("%d is even.\\n", num);
+  goto end_label; // Jump to the end to avoid printing odd message
+
+odd_label:
+  printf("%d is odd.\\n", num);
+  // No goto needed here as it naturally flows to end_label
+
+end_label:
+  printf("End of program.\\n");
+  
+  // Note: This example is for demonstration.
+  // A simple if-else without goto is much clearer:
+  // if (num % 2 == 0) {
+  //   printf("%d is even.\\n", num);
+  // } else {
+  //   printf("%d is odd.\\n", num);
+  // }
+  // printf("End of program.\\n");
+
+  return 0;
+}`,
+      },
     ],
   },
   {
@@ -619,7 +711,7 @@ int main() {
       {
         id: 'lesson-4-7',
         title: 'Function Pointers',
-        content: 'A function pointer is a variable that stores the memory address of a function. This allows functions to be passed as arguments to other functions, returned from functions, and stored in arrays.\n**Declaration**: `return_type (*pointer_name)(parameter_types);`\n**Assignment**: `pointer_name = function_name;` or `pointer_name = &function_name;`\n**Calling**: `(*pointer_name)(arguments);` or `pointer_name(arguments);`\nFunction pointers are powerful for creating flexible and generic code, such as implementing callback mechanisms or dispatch tables.',
+        content: `A function pointer is a variable that stores the memory address of a function. This allows functions to be passed as arguments to other functions, returned from functions, and stored in arrays.\n**Declaration**: \`return_type (*pointer_name)(parameter_types);\`\n**Assignment**: \`pointer_name = function_name;\` or \`pointer_name = &function_name;\`\n**Calling**: \`(*pointer_name)(arguments);\` or \`pointer_name(arguments);\`\nFunction pointers are powerful for creating flexible and generic code, such as implementing callback mechanisms or dispatch tables.`,
         estimatedTime: '35 mins',
         objectives: [
           'Understand what function pointers are and why they are used.',
@@ -677,7 +769,7 @@ int main() {
       {
         id: 'lesson-5-1',
         title: 'Introduction to Arrays',
-        content: 'An array is a collection of items of the same data type stored at contiguous memory locations. Elements are accessed using an index (starting from 0).\n**Declaration**: `data_type array_name[array_size];`\n**Initialization**: Can be done at declaration, e.g., `int numbers[5] = {10, 20, 30, 40, 50};` or later using a loop.\nArrays are fundamental for storing lists of data, like a list of scores or names.',
+        content: `An array is a collection of items of the same data type stored at contiguous memory locations. Elements are accessed using an index (starting from 0).\n**Declaration**: \`data_type array_name[array_size];\`\n**Initialization**: Can be done at declaration, e.g., \`int numbers[5] = {10, 20, 30, 40, 50};\` or later using a loop.\nArrays are fundamental for storing lists of data, like a list of scores or names.`,
         estimatedTime: '25 mins',
         objectives: [
           'Understand what an array is and its purpose.',
@@ -716,7 +808,7 @@ int main() {
       {
         id: 'lesson-5-2',
         title: 'Multi-dimensional Arrays',
-        content: 'A multi-dimensional array can be thought of as an array of arrays. The most common is a 2D array, which is like a table or grid with rows and columns.\n**Declaration**: `data_type array_name[rows][columns];`\n**Initialization**: `int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}};`\nElements are accessed using two indices: `matrix[row_index][column_index]`. They are stored row-by-row in memory.',
+        content: `A multi-dimensional array can be thought of as an array of arrays. The most common is a 2D array, which is like a table or grid with rows and columns.\n**Declaration**: \`data_type array_name[rows][columns];\`\n**Initialization**: \`int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}};\`\nElements are accessed using two indices: \`matrix[row_index][column_index]\`. They are stored row-by-row in memory.`,
         estimatedTime: '30 mins',
         objectives: [
           'Understand the concept of multi-dimensional arrays, focusing on 2D arrays.',
@@ -751,7 +843,7 @@ int main() {
       {
         id: 'lesson-5-3',
         title: 'Introduction to Pointers',
-        content: 'A pointer is a variable that stores the memory address of another variable. Pointers are one of C\'s most powerful and distinctive features.\n- **Address-of operator (`&`)**: Returns the memory address of a variable.\n- **Dereference operator (`*`)**: Also known as the indirection operator, it accesses the value stored at the memory address held by a pointer.\n**Declaration**: `data_type *pointer_name;` (e.g., `int *ptr;` declares a pointer to an integer).\n**Initialization**: `ptr = &variable_name;`',
+        content: `A pointer is a variable that stores the memory address of another variable. Pointers are one of C's most powerful and distinctive features.\n- **Address-of operator (\`&\`)**: Returns the memory address of a variable.\n- **Dereference operator (\`*\`)**: Also known as the indirection operator, it accesses the value stored at the memory address held by a pointer.\n**Declaration**: \`data_type *pointer_name;\` (e.g., \`int *ptr;\` declares a pointer to an integer).\n**Initialization**: \`ptr = &variable_name;\``,
         estimatedTime: '35 mins',
         objectives: [
           'Understand what a pointer is and why it is used.',
@@ -786,7 +878,7 @@ int main() {
       {
         id: 'lesson-5-4',
         title: 'Pointers and Arrays',
-        content: 'In C, array names often behave like pointers. An array name, when used in many contexts, decays into a pointer to its first element. This means `array_name` is equivalent to `&array_name[0]`.\n- `array_name[i]` is equivalent to `*(array_name + i)`.\n- Pointer arithmetic allows moving pointers by units of the data type they point to. For example, if `ptr` points to `arr[0]`, then `ptr + 1` points to `arr[1]`. \nThis close relationship is fundamental to how C handles arrays and strings.',
+        content: `In C, array names often behave like pointers. An array name, when used in many contexts, decays into a pointer to its first element. This means \`array_name\` is equivalent to \`&array_name[0]\`.\n- \`array_name[i]\` is equivalent to \`*(array_name + i)\`.\n- Pointer arithmetic allows moving pointers by units of the data type they point to. For example, if \`ptr\` points to \`arr[0]\`, then \`ptr + 1\` points to \`arr[1]\`. \nThis close relationship is fundamental to how C handles arrays and strings.`,
         estimatedTime: '30 mins',
         objectives: [
           'Understand the inherent relationship between arrays and pointers.',
@@ -1484,6 +1576,7 @@ export const defaultUserProgress: UserProgress = {
   completedExams: [],
   currentLevel: 'level-1',
 };
+
 
 
 
