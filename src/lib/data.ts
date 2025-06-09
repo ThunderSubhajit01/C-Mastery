@@ -1,6 +1,6 @@
 
 import type { Level, Exam, CodeExample, UserProgress } from '@/lib/types';
-import { Variable, Sigma, Workflow, Puzzle, BadgeCheck, BookOpen, Brain, Binary, Repeat, ArrowRightLeft } from 'lucide-react';
+import { Variable, Sigma, Workflow, Puzzle, BadgeCheck, BookOpen, Brain, Binary, Repeat, ArrowRightLeft, Library, Pointer, SquareBrackets, Combine, TextQuote } from 'lucide-react';
 
 export const levels: Level[] = [
   {
@@ -578,7 +578,301 @@ int main() {
   return 0;
 }`,
       },
+      {
+        id: 'lesson-4-6',
+        title: 'Standard Library Functions',
+        content: 'C provides a rich set of functions in its standard library, declared in various header files. These functions offer pre-built solutions for common tasks.\n- **`<stdio.h>`**: For input/output operations (e.g., `printf`, `scanf`, `fopen`, `fclose`).\n- **`<string.h>`**: For string manipulation (e.g., `strlen`, `strcpy`, `strcat`, `strcmp`).\n- **`<math.h>`**: For mathematical operations (e.g., `sqrt`, `pow`, `sin`, `cos`, `log`).\n- **`<stdlib.h>`**: For general utilities (e.g., memory allocation `malloc`/`free`, random number generation `rand`/`srand`, type conversion `atoi`/`atof`).\nUsing library functions saves time and often provides optimized and well-tested code.',
+        estimatedTime: '25 mins',
+        objectives: [
+          'Become familiar with common C standard library header files.',
+          'Learn to use some key functions from `<stdio.h>`, `<string.h>`, and `<math.h>`.',
+          'Understand the importance of including the correct header files.',
+          'Appreciate the benefits of using standard library functions.'
+        ],
+        exampleCode: `#include <stdio.h>
+#include <string.h> // For string functions
+#include <math.h>   // For math functions
+
+int main() {
+  // String functions from <string.h>
+  char str1[20] = "Hello";
+  char str2[10] = "World";
+  char str3[20];
+
+  strcpy(str3, str1); // Copy str1 to str3
+  printf("strcpy(str3, str1): %s\\n", str3);
+
+  strcat(str1, " "); // Concatenate " " to str1
+  strcat(str1, str2); // Concatenate str2 to str1
+  printf("strcat(str1, str2): %s\\n", str1);
+
+  printf("strlen(str1): %zu\\n", strlen(str1)); // Length of str1 (size_t type)
+
+  // Math functions from <math.h>
+  double num = 16.0;
+  printf("Square root of %.2f is %.2f\\n", num, sqrt(num));
+  printf("2 raised to the power of 4 is %.2f\\n", pow(2, 4));
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-4-7',
+        title: 'Function Pointers',
+        content: 'A function pointer is a variable that stores the memory address of a function. This allows functions to be passed as arguments to other functions, returned from functions, and stored in arrays.\n**Declaration**: `return_type (*pointer_name)(parameter_types);`\n**Assignment**: `pointer_name = function_name;` or `pointer_name = &function_name;`\n**Calling**: `(*pointer_name)(arguments);` or `pointer_name(arguments);`\nFunction pointers are powerful for creating flexible and generic code, such as implementing callback mechanisms or dispatch tables.',
+        estimatedTime: '35 mins',
+        objectives: [
+          'Understand what function pointers are and why they are used.',
+          'Learn the syntax for declaring, initializing, and calling function pointers.',
+          'See how function pointers can be used to pass functions as arguments (callbacks).',
+        ],
+        exampleCode: `#include <stdio.h>
+
+// A simple function
+void greet(char *name) {
+    printf("Hello, %s!\\n", name);
+}
+
+// Another function with the same signature
+void farewell(char *name) {
+    printf("Goodbye, %s!\\n", name);
+}
+
+// A function that takes a function pointer as an argument
+void executeGreeting(void (*greetingFunction)(char *), char *personName) {
+    printf("Executing greeting function...\\n");
+    greetingFunction(personName); // Call the function via the pointer
+}
+
+int main() {
+    // Declare a function pointer
+    void (*funcPtr)(char *);
+
+    // Assign address of greet to funcPtr
+    funcPtr = greet;
+    // Call greet via funcPtr
+    funcPtr("Alice"); // or (*funcPtr)("Alice");
+
+    // Assign address of farewell to funcPtr
+    funcPtr = farewell;
+    // Call farewell via funcPtr
+    funcPtr("Bob");
+
+    printf("\\nUsing function pointer as callback:\\n");
+    executeGreeting(greet, "Charlie");
+    executeGreeting(farewell, "David");
+
+    return 0;
+}`,
+      },
     ],
+  },
+  {
+    id: 'level-5',
+    slug: 'arrays-pointers-strings',
+    title: 'Arrays, Pointers, and Strings',
+    description: 'Dive into memory management with pointers, master arrays, and learn to manipulate strings in C.',
+    icon: Binary,
+    lessons: [
+      {
+        id: 'lesson-5-1',
+        title: 'Introduction to Arrays',
+        content: 'An array is a collection of items of the same data type stored at contiguous memory locations. Elements are accessed using an index (starting from 0).\n**Declaration**: `data_type array_name[array_size];`\n**Initialization**: Can be done at declaration, e.g., `int numbers[5] = {10, 20, 30, 40, 50};` or later using a loop.\nArrays are fundamental for storing lists of data, like a list of scores or names.',
+        estimatedTime: '25 mins',
+        objectives: [
+          'Understand what an array is and its purpose.',
+          'Learn how to declare and initialize one-dimensional arrays.',
+          'Access individual array elements using indices.',
+          'Iterate through arrays using loops.'
+        ],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  // Declare and initialize an array of 5 integers
+  int scores[5] = {85, 92, 78, 95, 88};
+  int i;
+
+  // Accessing and printing array elements
+  printf("Scores:\\n");
+  for (i = 0; i < 5; i++) {
+    printf("Element at index %d: %d\\n", i, scores[i]);
+  }
+
+  // Modifying an array element
+  scores[2] = 80; // Change the score at index 2
+  printf("\\nAfter modification, score at index 2: %d\\n", scores[2]);
+
+  // Initialize an array without specifying size (compiler calculates it)
+  char vowels[] = {'A', 'E', 'I', 'O', 'U'};
+  printf("\\nVowels: ");
+  for (i = 0; i < sizeof(vowels)/sizeof(vowels[0]); i++) {
+      printf("%c ", vowels[i]);
+  }
+  printf("\\n");
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-5-2',
+        title: 'Multi-dimensional Arrays',
+        content: 'A multi-dimensional array can be thought of as an array of arrays. The most common is a 2D array, which is like a table or grid with rows and columns.\n**Declaration**: `data_type array_name[rows][columns];`\n**Initialization**: `int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}};`\nElements are accessed using two indices: `matrix[row_index][column_index]`. They are stored row-by-row in memory.',
+        estimatedTime: '30 mins',
+        objectives: [
+          'Understand the concept of multi-dimensional arrays, focusing on 2D arrays.',
+          'Learn how to declare and initialize 2D arrays.',
+          'Access elements in a 2D array using row and column indices.',
+          'Use nested loops to iterate through 2D arrays.'
+        ],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  // Declare and initialize a 2x3 matrix (2 rows, 3 columns)
+  int matrix[2][3] = {
+    {10, 20, 30},  // Row 0
+    {40, 50, 60}   // Row 1
+  };
+  int i, j;
+
+  printf("Matrix elements:\\n");
+  for (i = 0; i < 2; i++) { // Iterate through rows
+    for (j = 0; j < 3; j++) { // Iterate through columns
+      printf("matrix[%d][%d] = %d  ", i, j, matrix[i][j]);
+    }
+    printf("\\n"); // Newline after each row
+  }
+  
+  // Accessing a specific element
+  printf("\\nElement at matrix[1][1]: %d\\n", matrix[1][1]); // Output: 50
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-5-3',
+        title: 'Introduction to Pointers',
+        content: 'A pointer is a variable that stores the memory address of another variable. Pointers are one of C\'s most powerful and distinctive features.\n- **Address-of operator (`&`)**: Returns the memory address of a variable.\n- **Dereference operator (`*`)**: Also known as the indirection operator, it accesses the value stored at the memory address held by a pointer.\n**Declaration**: `data_type *pointer_name;` (e.g., `int *ptr;` declares a pointer to an integer).\n**Initialization**: `ptr = &variable_name;`',
+        estimatedTime: '35 mins',
+        objectives: [
+          'Understand what a pointer is and why it is used.',
+          'Learn about the address-of (`&`) and dereference (`*`) operators.',
+          'Declare and initialize pointers of different data types.',
+          'Access and modify the value of a variable through its pointer.'
+        ],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  int age = 30;
+  int *ptr_age; // Declare a pointer to an integer
+
+  ptr_age = &age; // Store the address of 'age' in ptr_age
+
+  printf("Address of age variable: %p\\n", &age);
+  printf("Value stored in ptr_age (address of age): %p\\n", ptr_age);
+  printf("Value of age (direct access): %d\\n", age);
+  printf("Value pointed to by ptr_age (dereferencing): %d\\n", *ptr_age);
+
+  // Modifying variable 'age' using the pointer
+  *ptr_age = 35;
+  printf("\\nAfter modification via pointer, age is now: %d\\n", age);
+  
+  char initial = 'J';
+  char *ptr_initial = &initial;
+  printf("Initial: %c, Address: %p\\n", *ptr_initial, ptr_initial);
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-5-4',
+        title: 'Pointers and Arrays',
+        content: 'In C, array names often behave like pointers. An array name, when used in many contexts, decays into a pointer to its first element. This means `array_name` is equivalent to `&array_name[0]`.\n- `array_name[i]` is equivalent to `*(array_name + i)`.\n- Pointer arithmetic allows moving pointers by units of the data type they point to. For example, if `ptr` points to `arr[0]`, then `ptr + 1` points to `arr[1]`. \nThis close relationship is fundamental to how C handles arrays and strings.',
+        estimatedTime: '30 mins',
+        objectives: [
+          'Understand the inherent relationship between arrays and pointers.',
+          'Recognize that an array name often decays to a pointer to its first element.',
+          'Access array elements using pointer notation (e.g., `*(arr + i)`).',
+          'Learn basic pointer arithmetic with arrays (incrementing/decrementing pointers).'
+        ],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  int numbers[] = {10, 20, 30, 40, 50};
+  int *ptr_numbers;
+
+  ptr_numbers = numbers; // Array name 'numbers' decays to a pointer to its 1st element
+                         // Equivalent to: ptr_numbers = &numbers[0];
+
+  printf("Using array indexing:\\n");
+  for (int i = 0; i < 5; i++) {
+    printf("numbers[%d] = %d\\n", i, numbers[i]);
+  }
+
+  printf("\\nUsing pointer notation:\\n");
+  for (int i = 0; i < 5; i++) {
+    // *(ptr_numbers + i) is equivalent to numbers[i]
+    printf("*(ptr_numbers + %d) = %d (Address: %p)\\n", i, *(ptr_numbers + i), (ptr_numbers + i));
+  }
+  
+  printf("\\nPointer arithmetic example:\\n");
+  printf("Value at ptr_numbers: %d\\n", *ptr_numbers); // 10
+  ptr_numbers++; // Move pointer to the next integer element
+  printf("Value after ptr_numbers++: %d\\n", *ptr_numbers); // 20
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-5-5',
+        title: 'Introduction to Strings',
+        content: `In C, a string is a sequence of characters terminated by a null character (\`\\0\`). Strings are essentially arrays of characters. 
+**Declaration/Initialization**:
+\`char str1[] = "Hello";\` (compiler adds \`\\0\` automatically)
+\`char str2[6] = {'H', 'e', 'l', 'l', 'o', '\\0'};\` (manual null termination)
+Standard library \`<string.h>\` provides many functions for string manipulation (e.g., \`strlen\` to get length, \`strcpy\` to copy, \`strcat\` to concatenate, \`strcmp\` to compare).`,
+        estimatedTime: '30 mins',
+        objectives: [
+          'Understand that C strings are null-terminated character arrays.',
+          'Learn various ways to declare and initialize strings.',
+          'Understand the importance of the null terminator (`\\0`).',
+          'Use basic string manipulation functions from `<string.h>` like `strlen`, `strcpy`, `strcat`.'
+        ],
+        exampleCode: `#include <stdio.h>
+#include <string.h> // Required for string functions
+
+int main() {
+  char greeting[] = "Hello"; // Null terminator is automatically added
+  char name[20]; // Declare a char array to store a name
+
+  printf("%s, C-Mastery!\\n", greeting);
+  printf("Length of greeting (strlen): %zu\\n", strlen(greeting));
+
+  printf("\\nEnter your name: ");
+  scanf("%19s", name); // Read a string (up to 19 chars + null) to prevent buffer overflow
+
+  // strcpy: copy string
+  char welcome_message[50];
+  strcpy(welcome_message, "Welcome, ");
+  printf("strcpy result: %s\\n", welcome_message);
+
+  // strcat: concatenate string
+  strcat(welcome_message, name);
+  strcat(welcome_message, "!");
+  printf("strcat result: %s\\n", welcome_message);
+
+  // strcmp: compare strings
+  char pass1[] = "password123";
+  char pass2[] = "password123";
+  if (strcmp(pass1, pass2) == 0) {
+    printf("Passwords match!\\n");
+  } else {
+    printf("Passwords do not match.\\n");
+  }
+
+  return 0;
+}`,
+      },
+    ]
   },
 ];
 
@@ -778,6 +1072,75 @@ export const exams: Exam[] = [
       }
     ],
   },
+  {
+    id: 'exam-level-4',
+    levelId: 'level-4',
+    title: 'Exam: Functions in C',
+    durationMinutes: 30,
+    passPercentage: 70,
+    questions: [
+      {
+        id: 'q4-1',
+        questionText: 'What is the primary purpose of a function prototype in C?',
+        options: [
+          { id: 'opt1', text: 'To define the function\'s logic.' },
+          { id: 'opt2', text: 'To declare the function to the compiler before it is defined or called.' },
+          { id: 'opt3', text: 'To execute the function.' },
+          { id: 'opt4', text: 'To specify the function\'s memory address.' },
+        ],
+        correctOptionId: 'opt2',
+        explanation: 'A function prototype tells the compiler about the function\'s name, return type, and parameters, allowing it to be called before its full definition is encountered.',
+      },
+      {
+        id: 'q4-2',
+        questionText: 'If a function is declared as `void doSomething(int x);`, what does `void` signify?',
+        options: [
+          { id: 'opt1', text: 'The function can accept any type of argument.' },
+          { id: 'opt2', text: 'The function does not return any value.' },
+          { id: 'opt3', text: 'The function can only be called once.' },
+          { id: 'opt4', text: 'The function is empty.' },
+        ],
+        correctOptionId: 'opt2',
+        explanation: '`void` as a return type means the function does not return a value.',
+      },
+      {
+        id: 'q4-3',
+        questionText: 'What is recursion?',
+        options: [
+          { id: 'opt1', text: 'A function calling another different function.' },
+          { id: 'opt2', text: 'A loop that never ends.' },
+          { id: 'opt3', text: 'A function calling itself.' },
+          { id: 'opt4', text: 'Using only global variables.' },
+        ],
+        correctOptionId: 'opt3',
+        explanation: 'Recursion is a technique where a function calls itself to solve a problem.',
+      },
+      {
+        id: 'q4-4',
+        questionText: 'What is true about `static` local variables in C functions?',
+        options: [
+          { id: 'opt1', text: 'They are re-initialized every time the function is called.' },
+          { id: 'opt2', text: 'They can be accessed from any function in the program.' },
+          { id: 'opt3', text: 'They retain their value between function calls and are initialized only once.' },
+          { id: 'opt4', text: 'Their scope is global.' },
+        ],
+        correctOptionId: 'opt3',
+        explanation: 'Static local variables are initialized once and retain their value across multiple calls to the same function. Their scope remains local to the function.',
+      },
+      {
+        id: 'q4-5',
+        questionText: 'Which header file would you typically include to use the `sqrt()` function?',
+        options: [
+          { id: 'opt1', text: '<stdio.h>' },
+          { id: 'opt2', text: '<stdlib.h>' },
+          { id: 'opt3', text: '<math.h>' },
+          { id: 'opt4', text: '<string.h>' },
+        ],
+        correctOptionId: 'opt3',
+        explanation: 'The `sqrt()` (square root) function and other mathematical functions are declared in the `<math.h>` header file.',
+      },
+    ],
+  },
 ];
 
 export const codeExamples: CodeExample[] = [
@@ -904,6 +1267,30 @@ int main() {
   return 0;
 }`,
   },
+  {
+    id: 'ex-6',
+    levelId: 'level-5',
+    title: 'Sum of Array Elements using Pointers',
+    description: 'Demonstrates using pointers to iterate an array and calculate the sum of its elements.',
+    code: `#include <stdio.h>
+
+int main() {
+  int arr[] = {10, 20, 30, 40, 50};
+  int size = sizeof(arr) / sizeof(arr[0]);
+  int sum = 0;
+  int *ptr = arr; // Pointer to the first element of arr
+
+  printf("Array elements: ");
+  for (int i = 0; i < size; i++) {
+    printf("%d ", *(ptr + i)); // Access element using pointer
+    sum += *(ptr + i);       // Add element to sum using pointer
+  }
+  printf("\\n");
+  printf("Sum of array elements: %d\\n", sum);
+
+  return 0;
+}`,
+  },
 ];
 
 export const getLevelById = (id: string) => levels.find(level => level.id === id);
@@ -920,3 +1307,4 @@ export const defaultUserProgress: UserProgress = {
   completedExams: [],
   currentLevel: 'level-1',
 };
+
