@@ -1,6 +1,6 @@
 
 import type { Level, Exam, CodeExample, UserProgress } from '@/lib/types';
-import { Variable, Sigma, Workflow, Puzzle, BadgeCheck, BookOpen, Brain, Binary, Repeat, ArrowRightLeft, Library, Pointer, SquareBrackets, Combine, TextQuote } from 'lucide-react';
+import { Variable, Sigma, Workflow, Puzzle, BadgeCheck, BookOpen, Brain, Binary, Repeat, ArrowRightLeft, Library, Pointer, SquareBrackets, Combine, TextQuote, MemoryStick, SearchCode, UnfoldVertical } from 'lucide-react';
 
 export const levels: Level[] = [
   {
@@ -825,9 +825,9 @@ int main() {
       {
         id: 'lesson-5-5',
         title: 'Introduction to Strings',
-        content: `In C, a string is a sequence of characters terminated by a null character (\`\\0\`). Strings are essentially arrays of characters. 
+        content: `In C, a string is a sequence of characters terminated by a null character ('\\0'). Strings are essentially arrays of characters. 
 **Declaration/Initialization**:
-\`char str1[] = "Hello";\` (compiler adds \`\\0\` automatically)
+\`char str1[] = "Hello";\` (compiler adds '\\0' automatically)
 \`char str2[6] = {'H', 'e', 'l', 'l', 'o', '\\0'};\` (manual null termination)
 Standard library \`<string.h>\` provides many functions for string manipulation (e.g., \`strlen\` to get length, \`strcpy\` to copy, \`strcat\` to concatenate, \`strcmp\` to compare).`,
         estimatedTime: '30 mins',
@@ -867,6 +867,183 @@ int main() {
     printf("Passwords match!\\n");
   } else {
     printf("Passwords do not match.\\n");
+  }
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-5-6',
+        title: 'Pointer Arithmetic in Detail',
+        content: `Pointer arithmetic is different from regular arithmetic. When you add an integer \`n\` to a pointer \`ptr\`, the actual memory address is incremented by \`n * sizeof(*ptr)\`, where \`sizeof(*ptr)\` is the size of the data type the pointer points to. This allows pointers to correctly step through elements in an array.\n- **Incrementing/Decrementing**: \`ptr++\` moves to the next element, \`ptr--\` to the previous.\n- **Adding/Subtracting an integer**: \`ptr + n\` points \`n\` elements ahead, \`ptr - n\` points \`n\` elements behind.\n- **Subtracting two pointers (of the same type)**: \`ptr2 - ptr1\` gives the number of elements between them.\n- **Comparing pointers**: Pointers can be compared using \`==\`, \`!=\`, \`<\`, \`>\`, \`<=>=\`. This is typically meaningful when pointers point to elements within the same array.`,
+        estimatedTime: '30 mins',
+        objectives: [
+          'Understand how pointer arithmetic scales by the size of the pointed-to data type.',
+          'Practice incrementing, decrementing, adding to, and subtracting from pointers.',
+          'Learn how to find the difference between two pointers.',
+          'Understand valid pointer comparisons.'
+        ],
+        exampleCode: `#include <stdio.h>
+
+int main() {
+  int arr[] = {10, 20, 30, 40, 50};
+  int *ptr1 = arr;      // ptr1 points to arr[0]
+  int *ptr2 = &arr[3];  // ptr2 points to arr[3]
+
+  printf("ptr1 points to: %d at address %p\\n", *ptr1, ptr1);
+  printf("ptr2 points to: %d at address %p\\n", *ptr2, ptr2);
+
+  // Increment ptr1
+  ptr1++; // Now points to arr[1] (20)
+  printf("After ptr1++, ptr1 points to: %d at address %p\\n", *ptr1, ptr1);
+
+  // Difference between two pointers
+  // (ptr2 - ptr1) will be (address_of_arr[3] - address_of_arr[1]) / sizeof(int)
+  // which is (index 3 - index 1) = 2 elements
+  printf("Difference between ptr2 and ptr1: %td elements\\n", ptr2 - ptr1); // Use %td for ptrdiff_t
+
+  // Adding an integer to a pointer
+  int *ptr3 = arr + 4; // ptr3 points to arr[4] (50)
+  printf("arr + 4 points to: %d at address %p\\n", *ptr3, ptr3);
+
+  // Comparison
+  if (ptr1 < ptr2) {
+    printf("ptr1 is before ptr2 in the array.\\n");
+  }
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-5-7',
+        title: 'Dynamic Memory Allocation',
+        content: `Dynamic memory allocation allows programs to request memory from the operating system at runtime. This is essential when the exact memory requirements are not known at compile time.\nKey functions (from \`<stdlib.h>\`):\n- **\`malloc(size_t size)\`**: Allocates a block of memory of \`size\` bytes. Returns a \`void*\` pointer to the allocated memory, or \`NULL\` if allocation fails. The memory is not initialized.\n- **\`calloc(size_t num, size_t size)\`**: Allocates memory for an array of \`num\` elements, each of \`size\` bytes. Returns a \`void*\` pointer, or \`NULL\` on failure. The allocated memory is initialized to zero.\n- **\`realloc(void *ptr, size_t new_size)\`**: Resizes a previously allocated memory block pointed to by \`ptr\` to \`new_size\`. Returns a \`void*\` pointer to the (potentially new) memory block, or \`NULL\` on failure. If \`new_size\` is 0, it's like \`free(ptr)\`.\n- **\`free(void *ptr)\`**: Deallocates a memory block previously allocated by \`malloc\`, \`calloc\`, or \`realloc\`. It's crucial to free memory when it's no longer needed to prevent memory leaks. Always check for \`NULL\` return from allocation functions.`,
+        estimatedTime: '40 mins',
+        objectives: [
+          'Understand the need for dynamic memory allocation.',
+          'Learn to use `malloc`, `calloc`, `realloc`, and `free`.',
+          'Practice checking for allocation failures (NULL pointer).',
+          'Understand the importance of freeing dynamically allocated memory to prevent leaks.'
+        ],
+        exampleCode: `#include <stdio.h>
+#include <stdlib.h> // For malloc, calloc, realloc, free
+
+int main() {
+  int n = 5;
+  int *arr_malloc;
+  int *arr_calloc;
+
+  // Using malloc
+  arr_malloc = (int *)malloc(n * sizeof(int)); // Allocate memory for n integers
+  if (arr_malloc == NULL) {
+    printf("malloc failed to allocate memory!\\n");
+    return 1; // Indicate an error
+  }
+  printf("Memory allocated using malloc.\\n");
+  for (int i = 0; i < n; i++) {
+    arr_malloc[i] = i + 1; // Assign values
+    printf("%d ", arr_malloc[i]);
+  }
+  printf("\\n");
+
+  // Using calloc
+  arr_calloc = (int *)calloc(n, sizeof(int)); // Allocate memory for n integers, initialized to 0
+  if (arr_calloc == NULL) {
+    printf("calloc failed to allocate memory!\\n");
+    free(arr_malloc); // Free previously allocated memory
+    return 1;
+  }
+  printf("Memory allocated using calloc (initialized to 0):\\n");
+  for (int i = 0; i < n; i++) {
+    printf("%d ", arr_calloc[i]); // Should print 0s
+  }
+  printf("\\n");
+  
+  // Using realloc to increase size
+  int new_n = 10;
+  int *arr_realloc = (int *)realloc(arr_malloc, new_n * sizeof(int));
+  if (arr_realloc == NULL) {
+    printf("realloc failed!\\n");
+    // arr_malloc is still valid if realloc fails this way
+    free(arr_malloc);
+    free(arr_calloc);
+    return 1;
+  }
+  arr_malloc = arr_realloc; // Update pointer if realloc moved the block
+  printf("Memory reallocated to size %d using realloc.\\n", new_n);
+  for(int i = n; i < new_n; i++) {
+      arr_malloc[i] = i * 10; // Initialize new part
+  }
+  for(int i = 0; i < new_n; i++) {
+      printf("%d ", arr_malloc[i]);
+  }
+  printf("\\n");
+
+
+  // Always free dynamically allocated memory
+  free(arr_malloc);
+  free(arr_calloc);
+  printf("Memory freed.\\n");
+
+  return 0;
+}`,
+      },
+      {
+        id: 'lesson-5-8',
+        title: 'Advanced String Manipulation',
+        content: `The \`<string.h>\` library offers more functions for robust string handling:\n- **\`strncpy(dest, src, n)\`**: Copies at most \`n\` characters from \`src\` to \`dest\`. If \`src\` has fewer than \`n\` characters, \`dest\` is padded with null characters. If \`src\` has \`n\` or more characters, \`dest\` might not be null-terminated if \`n\` characters from \`src\` are copied without encountering a null terminator within those \`n\` chars. Always ensure null termination manually if needed.\n- **\`strncat(dest, src, n)\`**: Appends at most \`n\` characters from \`src\` to \`dest\`, plus a terminating null character. \`dest\` must have enough space.\n- **\`strstr(haystack, needle)\`**: Finds the first occurrence of the substring \`needle\` within the string \`haystack\`. Returns a pointer to the beginning of the found substring, or \`NULL\` if not found.\n- **\`strtok(str, delim)\`**: Breaks string \`str\` into a series of tokens using the delimiter \`delim\`. On the first call, \`strtok\` expects \`str\` as its first argument. Subsequent calls to get more tokens from the same string should pass \`NULL\` as the first argument. \`strtok\` modifies the original string by inserting null characters.`,
+        estimatedTime: '35 mins',
+        objectives: [
+          'Learn to use `strncpy` for safer string copying.',
+          'Understand `strncat` for safer string concatenation.',
+          'Use `strstr` to find substrings.',
+          'Learn how `strtok` can be used to tokenize strings.',
+          'Be aware of the modifying nature of `strtok` and safety concerns with `strncpy`.'
+        ],
+        exampleCode: `#include <stdio.h>
+#include <string.h>
+
+int main() {
+  char src[] = "This is a source string.";
+  char dest_strncpy[20];
+  char dest_strncat[50] = "Initial part. ";
+
+  // strncpy: Copy at most 10 chars from src.
+  // Ensure null termination if src length >= 10.
+  strncpy(dest_strncpy, src, 10);
+  if (10 < sizeof(dest_strncpy)) {
+      dest_strncpy[10] = '\\0'; // Manual null termination if necessary
+  } else {
+      dest_strncpy[sizeof(dest_strncpy) - 1] = '\\0'; // Ensure buffer isn't overflowed
+  }
+  printf("strncpy (first 10 chars of src): '%s'\\n", dest_strncpy);
+
+  // strncat: Append at most 15 chars from src to dest_strncat
+  strncat(dest_strncat, src, 15);
+  printf("strncat (appended 15 chars of src): '%s'\\n", dest_strncat);
+
+  // strstr: Find a substring
+  char haystack[] = "The quick brown fox jumps over the lazy dog.";
+  char *found = strstr(haystack, "brown fox");
+  if (found) {
+    printf("strstr found: '%s' at address %p\\n", found, found);
+    printf("Original haystack starts at address %p\\n", haystack);
+    printf("Offset from start: %ld\\n", found - haystack);
+  } else {
+    printf("strstr: 'brown fox' not found.\\n");
+  }
+
+  // strtok: Tokenize a string
+  // strtok modifies the string, so use a copy if original is needed later
+  char sentence[] = "C,is,a,powerful,language";
+  char sentence_copy[50];
+  strcpy(sentence_copy, sentence); // Make a copy for strtok
+
+  printf("\\nTokenizing '%s' with delimiter ',':\\n", sentence);
+  char *token = strtok(sentence_copy, ",");
+  while (token != NULL) {
+    printf("Token: %s\\n", token);
+    token = strtok(NULL, ","); // Subsequent calls use NULL
   }
 
   return 0;
@@ -1307,4 +1484,6 @@ export const defaultUserProgress: UserProgress = {
   completedExams: [],
   currentLevel: 'level-1',
 };
+
+
 
