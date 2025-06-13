@@ -29,13 +29,24 @@ export default function DashboardPage() {
                 </Link>
               </Button>
             </div>
+            {/* New image for mobile view */}
+            <div className="mt-8 md:hidden">
+              <Image
+                src="https://placehold.co/300x200.png"
+                alt="Learn C Programming on mobile"
+                width={300}
+                height={200}
+                className="rounded-lg shadow-md mx-auto"
+                data-ai-hint="coding education"
+              />
+            </div>
           </div>
           <div className="hidden md:block">
-            <Image 
-              src="https://placehold.co/600x400.png" 
-              alt="C Programming Abstract" 
-              width={600} 
-              height={400} 
+            <Image
+              src="https://placehold.co/600x400.png"
+              alt="C Programming Abstract"
+              width={600}
+              height={400}
               className="rounded-lg shadow-md"
               data-ai-hint="programming code"
             />
