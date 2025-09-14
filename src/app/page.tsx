@@ -43,7 +43,7 @@ export default function DashboardPage() {
           </div>
           <div className="hidden md:block">
             <Image
-              src="https://placehold.co/600x400.png"
+              src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=600&h=400&auto=format&fit=crop"
               alt="C Programming Abstract"
               width={600}
               height={400}
