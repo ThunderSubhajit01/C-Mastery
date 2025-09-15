@@ -5,7 +5,15 @@ import { APP_NAME } from '@/lib/constants';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, BookOpen, PencilLine } from 'lucide-react';
-import Image from 'next/image';
+import { HeroImageSlideshow } from '@/components/core/HeroImageSlideshow';
+
+const slideshowImages = [
+  "https://images.unsplash.com/photo-1555066931-4365d1469c9b?q=80&w=600&h=400&auto=format&fit=crop", // keyboard and mouse
+  "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600&h=400&auto=format&fit=crop", // macbook pro turned on
+  "https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=600&h=400&auto=format&fit=crop", // macbook pro on table
+  "https://images.unsplash.com/photo-1603356033288-acfcb54801e6?q=80&w=600&h=400&auto=format&fit=crop"  // black samsung monitor
+];
+
 
 export default function DashboardPage() {
   return (
@@ -31,25 +39,11 @@ export default function DashboardPage() {
             </div>
             {/* New image for mobile view */}
             <div className="mt-8 md:hidden">
-              <Image
-                src="https://placehold.co/300x200.png"
-                alt="Learn C Programming on mobile"
-                width={300}
-                height={200}
-                className="rounded-lg shadow-md mx-auto"
-                data-ai-hint="coding education"
-              />
+               <HeroImageSlideshow images={slideshowImages.map(src => src.replace('w=600&h=400', 'w=300&h=200'))} />
             </div>
           </div>
           <div className="hidden md:block">
-            <Image
-              src="https://images.unsplash.com/photo-1550439062-609e1531270e?q=80&w=600&h=400&auto=format&fit=crop"
-              alt="C Programming Abstract"
-              width={600}
-              height={400}
-              className="rounded-lg shadow-md"
-              data-ai-hint="programming keyboard"
-            />
+            <HeroImageSlideshow images={slideshowImages} />
           </div>
         </div>
       </section>
