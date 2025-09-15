@@ -43,12 +43,12 @@ export default function DashboardPage() {
           </div>
           <div className="hidden md:block">
             <Image
-              src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=600&h=400&auto=format&fit=crop"
+              src="https://images.unsplash.com/photo-1550439062-609e1531270e?q=80&w=600&h=400&auto=format&fit=crop"
               alt="C Programming Abstract"
               width={600}
               height={400}
               className="rounded-lg shadow-md"
-              data-ai-hint="programming code"
+              data-ai-hint="programming keyboard"
             />
           </div>
         </div>
