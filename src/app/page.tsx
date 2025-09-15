@@ -9,7 +9,8 @@ import { HeroImageSlideshow } from '@/components/core/HeroImageSlideshow';
 
 const slideshowImages = [
   "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600&h=400&auto=format&fit=crop", // macbook pro turned on
-  "https://images.unsplash.com/photo-1603356033288-acfcb54801e6?q=80&w=600&h=400&auto=format&fit=crop"  // black samsung monitor
+  "https://images.unsplash.com/photo-1603356033288-acfcb54801e6?q=80&w=600&h=400&auto=format&fit=crop",  // black samsung monitor
+  "https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=600&h=400&auto=format&fit=crop" // macbook with code
 ];
 
 
