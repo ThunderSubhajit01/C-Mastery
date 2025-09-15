@@ -8,7 +8,6 @@ import { ArrowRight, BookOpen, PencilLine } from 'lucide-react';
 import { HeroImageSlideshow } from '@/components/core/HeroImageSlideshow';
 
 const slideshowImages = [
-  "https://images.unsplash.com/photo-1555066931-4365d1469c9b?q=80&w=600&h=400&auto=format&fit=crop", // keyboard and mouse
   "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600&h=400&auto=format&fit=crop", // macbook pro turned on
   "https://images.unsplash.com/photo-1603356033288-acfcb54801e6?q=80&w=600&h=400&auto=format&fit=crop"  // black samsung monitor
 ];
