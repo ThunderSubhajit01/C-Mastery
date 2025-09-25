@@ -1,101 +1,101 @@
-OrderID,ProductID,ProductName,Category,Quantity,UnitPrice,TotalPrice,OrderDate,CustomerID,Country
-10001,P001,Laptop,Electronics,1,1200.00,1200.00,2023-05-15,CUST-101,USA
-10002,P002,Mouse,Peripherals,2,25.50,51.00,2023-05-16,CUST-102,Canada
-10003,P003,Keyboard,Peripherals,1,75.00,75.00,2023-05-17,CUST-103,UK
-10004,P004,Monitor,Electronics,1,300.00,300.00,2023-05-18,CUST-101,USA
-10005,P005,Webcam,Peripherals,3,45.00,135.00,2023-05-19,CUST-104,Germany
-10006,P006,Headphones,Accessories,1,150.00,150.00,2023-05-20,CUST-105,France
-10007,P001,Laptop,Electronics,1,1250.00,1250.00,2023-05-21,CUST-106,Japan
-10008,P002,Mouse,Peripherals,1,26.00,26.00,2023-05-22,CUST-102,Canada
-10009,P007,USB Hub,Accessories,2,22.00,44.00,2023-05-23,CUST-107,Australia
-10010,P008,Docking Station,Accessories,1,250.00,250.00,2023-05-24,CUST-108,USA
-10011,P003,Keyboard,Peripherals,1,75.50,75.50,2023-06-01,CUST-109,UK
-10012,P004,Monitor,Electronics,2,295.00,590.00,2023-06-02,CUST-110,Germany
-10013,P005,Webcam,Peripherals,1,47.00,47.00,2023-06-03,CUST-101,USA
-10014,P006,Headphones,Accessories,2,145.00,290.00,2023-06-04,CUST-111,France
-10015,P001,Laptop,Electronics,1,1220.00,1220.00,2023-06-05,CUST-112,Japan
-10016,P002,Mouse,Peripherals,3,25.00,75.00,2023-06-06,CUST-103,UK
-10017,P007,USB Hub,Accessories,1,23.00,23.00,2023-06-07,CUST-113,Australia
-10018,P008,Docking Station,Accessories,1,255.00,255.00,2023-06-08,CUST-104,Germany
-10019,P001,Laptop,Electronics,1,1300.00,1300.00,2023-06-09,CUST-114,USA
-10020,P003,Keyboard,Peripherals,2,74.00,148.00,2023-06-10,CUST-105,France
-10021,P004,Monitor,Electronics,1,310.00,310.00,2023-07-11,CUST-115,Canada
-10022,P005,Webcam,Peripherals,1,46.50,46.50,2023-07-12,CUST-116,UK
-10023,P006,Headphones,Accessories,1,155.00,155.00,2023-07-13,CUST-117,USA
-10024,P001,Laptop,Electronics,1,1180.00,1180.00,2023-07-14,CUST-118,Germany
-10025,P002,Mouse,Peripherals,4,24.50,98.00,2023-07-15,CUST-119,France
-10026,P007,USB Hub,Accessories,1,21.50,21.50,2023-07-16,CUST-120,Japan
-10027,P008,Docking Station,Accessories,1,245.00,245.00,2023-07-17,CUST-101,USA
-10028,P003,Keyboard,Peripherals,1,76.00,76.00,2023-07-18,CUST-121,Australia
-10029,P004,Monitor,Electronics,1,305.00,305.00,2023-07-19,CUST-122,Canada
-10030,P005,Webcam,Peripherals,2,48.00,96.00,2023-07-20,CUST-102,Canada
-10031,P006,Headphones,Accessories,1,148.00,148.00,2023-08-01,CUST-123,UK
-10032,P001,Laptop,Electronics,1,1280.00,1280.00,2023-08-02,CUST-124,Germany
-10033,P002,Mouse,Peripherals,1,27.00,27.00,2023-08-03,CUST-125,France
-10034,P007,USB Hub,Accessories,3,22.50,67.50,2023-08-04,CUST-103,UK
-10035,P008,Docking Station,Accessories,1,260.00,260.00,2023-08-05,CUST-126,Japan
-10036,P003,Keyboard,Peripherals,1,77.00,77.00,2023-08-06,CUST-127,USA
-10037,P004,Monitor,Electronics,2,290.00,580.00,2023-08-07,CUST-128,Australia
-10038,P005,Webcam,Peripherals,1,49.00,49.00,2023-08-08,CUST-104,Germany
-10039,P006,Headphones,Accessories,1,140.00,140.00,2023-08-09,CUST-129,Canada
-10040,P001,Laptop,Electronics,1,1350.00,1350.00,2023-08-10,CUST-130,USA
-10041,P002,Mouse,Peripherals,2,26.50,53.00,2023-09-11,CUST-105,France
-10042,P007,USB Hub,Accessories,1,24.00,24.00,2023-09-12,CUST-131,UK
-10043,P008,Docking Station,Accessories,1,240.00,240.00,2023-09-13,CUST-132,Germany
-10044,P003,Keyboard,Peripherals,1,78.00,78.00,2023-09-14,CUST-133,Japan
-10045,P004,Monitor,Electronics,1,320.00,320.00,2023-09-15,CUST-134,Australia
-10046,P005,Webcam,Peripherals,1,50.00,50.00,2023-09-16,CUST-106,Japan
-10047,P006,Headphones,Accessories,2,160.00,320.00,2023-09-17,CUST-135,USA
-10048,P001,Laptop,Electronics,1,1150.00,1150.00,2023-09-18,CUST-136,Canada
-10049,P002,Mouse,Peripherals,5,24.00,120.00,2023-09-19,CUST-107,Australia
-10050,P007,USB Hub,Accessories,1,20.00,20.00,2023-09-20,CUST-137,UK
-10051,P008,Docking Station,Accessories,1,270.00,270.00,2023-10-01,CUST-138,Germany
-10052,P003,Keyboard,Peripherals,1,79.00,79.00,2023-10-02,CUST-139,France
-10053,P004,Monitor,Electronics,1,280.00,280.00,2023-10-03,CUST-140,USA
-10054,P005,Webcam,Peripherals,2,47.50,95.00,2023-10-04,CUST-108,USA
-10055,P006,Headphones,Accessories,1,135.00,135.00,2023-10-05,CUST-141,Canada
-10056,P001,Laptop,Electronics,1,1400.00,1400.00,2023-10-06,CUST-142,Japan
-10057,P002,Mouse,Peripherals,1,28.00,28.00,2023-10-07,CUST-143,Australia
-10058,P007,USB Hub,Accessories,4,22.00,88.00,2023-10-08,CUST-109,UK
-10059,P008,Docking Station,Accessories,1,230.00,230.00,2023-10-09,CUST-144,Germany
-10060,P003,Keyboard,Peripherals,1,80.00,80.00,2023-10-10,CUST145,France
-10061,P004,Monitor,Electronics,2,315.00,630.00,2023-11-11,CUST-146,USA
-10062,P005,Webcam,Peripherals,1,51.00,51.00,2023-11-12,CUST-110,Germany
-10063,P006,Headphones,Accessories,1,165.00,165.00,2023-11-13,CUST-147,Canada
-10064,P001,Laptop,Electronics,1,1230.00,1230.00,2023-11-14,CUST-148,UK
-10065,P002,Mouse,Peripherals,3,25.50,76.50,2023-11-15,CUST-149,Japan
-10066,P007,USB Hub,Accessories,1,25.00,25.00,2023-11-16,CUST-150,Australia
-10067,P008,Docking Station,Accessories,1,280.00,280.00,2023-11-17,CUST-111,France
-10068,P003,Keyboard,Peripherals,1,73.00,73.00,2023-11-18,CUST-151,USA
-10069,P004,Monitor,Electronics,1,285.00,285.00,2023-11-19,CUST-152,Canada
-10070,P005,Webcam,Peripherals,1,44.00,44.00,2023-11-20,CUST-112,Japan
-10071,P006,Headphones,Accessories,2,142.00,284.00,2023-12-01,CUST-153,UK
-10072,P001,Laptop,Electronics,1,1330.00,1330.00,2023-12-02,CUST-154,Germany
-10073,P002,Mouse,Peripherals,1,29.00,29.00,2023-12-03,CUST-113,Australia
-10074,P007,USB Hub,Accessories,2,23.50,47.00,2023-12-04,CUST-155,France
-10075,P008,Docking Station,Accessories,1,220.00,220.00,2023-12-05,CUST-156,USA
-10076,P003,Keyboard,Peripherals,1,81.00,81.00,2023-12-06,CUST-114,USA
-10077,P004,Monitor,Electronics,1,330.00,330.00,2023-12-07,CUST-157,Canada
-10078,P005,Webcam,Peripherals,3,46.00,138.00,2023-12-08,CUST-158,Japan
-10079,P006,Headphones,Accessories,1,170.00,170.00,2023-12-09,CUST-115,Canada
-10080,P001,Laptop,Electronics,1,1100.00,1100.00,2023-12-10,CUST-159,UK
-10081,P002,Mouse,Peripherals,1,30.00,30.00,2024-01-11,CUST-160,Germany
-10082,P007,USB Hub,Accessories,1,26.00,26.00,2024-01-12,CUST-116,UK
-10083,P008,Docking Station,Accessories,1,290.00,290.00,2024-01-13,CUST-161,France
-10084,P003,Keyboard,Peripherals,2,72.00,144.00,2024-01-14,CUST-162,USA
-10085,P004,Monitor,Electronics,1,275.00,275.00,2024-01-15,CUST-117,USA
-10086,P005,Webcam,Peripherals,1,52.00,52.00,2024-01-16,CUST-163,Canada
-10087,P006,Headphones,Accessories,1,125.00,125.00,2024-01-17,CUST-164,Japan
-10088,P001,Laptop,Electronics,1,1450.00,1450.00,2024-01-18,CUST-118,Germany
-10089,P002,Mouse,Peripherals,4,25.00,100.00,2024-01-19,CUST-165,Australia
-10090,P007,USB Hub,Accessories,1,19.00,19.00,2024-01-20,CUST-166,UK
-10091,P008,Docking Station,Accessories,1,210.00,210.00,2024-02-01,CUST-119,France
-10092,P003,Keyboard,Peripherals,1,82.00,82.00,2024-02-02,CUST-167,USA
-10093,P004,Monitor,Electronics,1,340.00,340.00,2024-02-03,CUST-168,Canada
-10094,P005,Webcam,Peripherals,1,53.00,53.00,2024-02-04,CUST-120,Japan
-10095,P006,Headphones,Accessories,2,175.00,350.00,2024-02-05,CUST-169,Germany
-10096,P001,Laptop,Electronics,1,1050.00,1050.00,2024-02-06,CUST-170,Australia
-10097,P002,Mouse,Peripherals,1,31.00,31.00,2024-02-07,CUST-121,Australia
-10098,P007,USB Hub,Accessories,3,21.00,63.00,2024-02-08,CUST-171,USA
-10099,P008,Docking Station,Accessories,1,300.00,300.00,2024-02-09,CUST-172,Canada
-10100,P003,Keyboard,Peripherals,1,70.00,70.00,2024-02-10,CUST-122,Canada
+OrderID,Product,Category,Quantity,Price,Date
+1,Laptop,Electronics,1,1200.00,2023-01-15
+2,Mouse,Accessories,2,25.50,2023-01-16
+3,Keyboard,Accessories,1,75.99,2023-01-17
+4,Monitor,Electronics,2,350.00,2023-01-18
+5,Webcam,Accessories,1,89.95,2023-01-19
+6,Headphones,Accessories,1,150.00,2023-01-20
+7,USB Cable,Accessories,3,12.00,2023-01-21
+8,Docking Station,Electronics,1,250.75,2023-01-22
+9,Charger,Accessories,2,45.00,2023-01-23
+10,Speakers,Accessories,1,110.00,2023-01-24
+11,Laptop,Electronics,1,1350.00,2023-01-25
+12,Mouse,Accessories,1,24.99,2023-01-26
+13,Keyboard,Accessories,1,80.00,2023-01-27
+14,Monitor,Electronics,1,320.00,2023-01-28
+15,Webcam,Accessories,2,85.00,2023-01-29
+16,Headphones,Accessories,1,175.50,2023-01-30
+17,USB Cable,Accessories,5,9.99,2023-01-31
+18,Docking Station,Electronics,1,260.00,2023-02-01
+19,Charger,Accessories,1,49.99,2023-02-02
+20,Speakers,Accessories,1,125.00,2023-02-03
+21,Laptop,Electronics,1,1100.00,2023-02-04
+22,Mouse,Accessories,3,22.00,2023-02-05
+23,Keyboard,Accessories,1,70.00,2023-02-06
+24,Monitor,Electronics,2,380.00,2023-02-07
+25,Webcam,Accessories,1,95.00,2023-02-08
+26,Headphones,Accessories,2,140.00,2023-02-09
+27,USB Cable,Accessories,2,15.00,2023-02-10
+28,Docking Station,Electronics,1,240.00,2023-02-11
+29,Charger,Accessories,3,40.00,2023-02-12
+30,Speakers,Accessories,1,100.00,2023-02-13
+31,Laptop,Electronics,1,1400.00,2023-02-14
+32,Mouse,Accessories,1,30.00,2023-02-15
+33,Keyboard,Accessories,1,85.00,2023-02-16
+34,Monitor,Electronics,1,400.00,2023-02-17
+35,Webcam,Accessories,1,80.00,2023-02-18
+36,Headphones,Accessories,1,160.00,2023-02-19
+37,USB Cable,Accessories,4,11.50,2023-02-20
+38,Docking Station,Electronics,1,275.00,2023-02-21
+39,Charger,Accessories,2,55.00,2023-02-22
+40,Speakers,Accessories,1,130.00,2023-02-23
+41,Laptop,Electronics,1,1250.00,2023-02-24
+42,Mouse,Accessories,2,28.00,2023-02-25
+43,Keyboard,Accessories,1,78.00,2023-02-26
+44,Monitor,Electronics,2,360.00,2023-02-27
+45,Webcam,Accessories,1,92.00,2023-02-28
+46,Headphones,Accessories,1,180.00,2023-03-01
+47,USB Cable,Accessories,3,13.00,2023-03-02
+48,Docking Station,Electronics,1,245.00,2023-03-03
+49,Charger,Accessories,1,48.00,2023-03-04
+50,Speakers,Accessories,1,115.00,2023-03-05
+51,Laptop,Electronics,1,1300.00,2023-03-06
+52,Mouse,Accessories,1,27.50,2023-03-07
+53,Keyboard,Accessories,1,72.00,2023-03-08
+54,Monitor,Electronics,1,330.00,2023-03-09
+55,Webcam,Accessories,2,88.00,2023-03-10
+56,Headphones,Accessories,1,165.00,2023-03-11
+57,USB Cable,Accessories,5,10.50,2023-03-12
+58,Docking Station,Electronics,1,265.00,2023-03-13
+59,Charger,Accessories,2,52.00,2023-03-14
+60,Speakers,Accessories,1,120.00,2023-03-15
+61,Laptop,Electronics,1,1150.00,2023-03-16
+62,Mouse,Accessories,3,23.00,2023-03-17
+63,Keyboard,Accessories,1,77.00,2023-03-18
+64,Monitor,Electronics,2,390.00,2023-03-19
+65,Webcam,Accessories,1,98.00,2023-03-20
+66,Headphones,Accessories,2,145.00,2023-03-21
+67,USB Cable,Accessories,2,14.00,2023-03-22
+68,Docking Station,Electronics,1,235.00,2023-03-23
+69,Charger,Accessories,3,42.00,2023-03-24
+70,Speakers,Accessories,1,105.00,2023-03-25
+71,Laptop,Electronics,1,1450.00,2023-03-26
+72,Mouse,Accessories,1,32.00,2023-03-27
+73,Keyboard,Accessories,1,88.00,2023-03-28
+74,Monitor,Electronics,1,410.00,2023-03-29
+75,Webcam,Accessories,1,78.00,2023-03-30
+76,Headphones,Accessories,1,170.00,2023-03-31
+77,USB Cable,Accessories,4,12.50,2023-04-01
+78,Docking Station,Electronics,1,280.00,2023-04-02
+79,Charger,Accessories,2,58.00,2023-04-03
+80,Speakers,Accessories,1,135.00,2023-04-04
+81,Laptop,Electronics,1,1220.00,2023-04-05
+82,Mouse,Accessories,2,26.00,2023-04-06
+83,Keyboard,Accessories,1,76.00,2023-04-07
+84,Monitor,Electronics,2,355.00,2023-04-08
+85,Webcam,Accessories,1,91.00,2023-04-09
+86,Headphones,Accessories,1,155.00,2023-04-10
+87,USB Cable,Accessories,3,11.00,2023-04-11
+88,Docking Station,Electronics,1,255.00,2023-04-12
+89,Charger,Accessories,2,46.00,2023-04-13
+90,Speakers,Accessories,1,112.00,2023-04-14
+91,Laptop,Electronics,1,1380.00,2023-04-15
+92,Mouse,Accessories,1,29.00,2023-04-16
+93,Keyboard,Accessories,1,82.00,2023-04-17
+94,Monitor,Electronics,1,340.00,2023-04-18
+95,Webcam,Accessories,2,94.00,2023-04-19
+96,Headphones,Accessories,1,185.00,2023-04-20
+97,USB Cable,Accessories,5,10.00,2023-04-21
+98,Docking Station,Electronics,1,270.00,2023-04-22
+99,Charger,Accessories,1,50.00,2023-04-23
+100,Speakers,Accessories,1,140.00,2023-04-24
